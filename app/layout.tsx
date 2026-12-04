@@ -21,6 +21,13 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Alfa Gulf | Technologies & Construction Company",
   description: "Alfa Gulf Technologies & Construction Company - Transforming ideas into iconic structures with innovation, precision, and reliability in Saudi Arabia.",
+  verification: {
+    google: "Dag1PtYFBHqfGxuvMV7AdPGCeNvhEnS4UOcm05AQp6Y",
+  },
+  icons: {
+    icon: "/alfa-gulf-logo-transparent.png",
+    apple: "/alfa-gulf-logo-transparent.png",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
