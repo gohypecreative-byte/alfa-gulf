@@ -4,7 +4,7 @@ import { SUB_SERVICES_DATA } from "@/data/services/sub-services"
 
 export const metadata: Metadata = {
   title: "Data Centre Build | Alfa Gulf IT Solutions",
-  description: "Tier III certified data center buildout, raised flooring, and precision PAC cooling in Saudi Arabia.",
+  description: "Data center buildout, raised flooring, and precision PAC cooling in Saudi Arabia.",
 }
 
 export default function DataCentreSubPage() {

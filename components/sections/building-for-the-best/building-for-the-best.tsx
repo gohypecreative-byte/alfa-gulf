@@ -15,13 +15,10 @@ export interface BuildingForTheBestProps {
 }
 
 export const BuildingForTheBest: React.FC<BuildingForTheBestProps> = ({ className = "" }) => {
-  const [isVisible, setIsVisible] = useState(false)
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null)
   const sectionRef = useRef<HTMLElement>(null)
   const buildingContainerRef = useRef<HTMLDivElement>(null)
   const buildingImgRef = useRef<HTMLImageElement>(null)
-  const [count100, setCount100] = useState(0)
-  const [count15, setCount15] = useState(0)
 
   // Grow upward from the section edge without exposing a gap underneath.
   useEffect(() => {
@@ -57,62 +54,12 @@ export const BuildingForTheBest: React.FC<BuildingForTheBestProps> = ({ classNam
     return () => ctx.revert()
   }, [])
 
-  // Intersection observer to trigger counter animations when scrolled into view
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-        }
-      },
-      { threshold: 0.25 }
-    )
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current)
-    }
-
-    return () => observer.disconnect()
-  }, [])
-
-  // Smooth number count-up animation
-  useEffect(() => {
-    if (!isVisible) return
-
-    const duration = 1600
-    const startTime = performance.now()
-    let frameId: number
-
-    const animate = (currentTime: number) => {
-      const elapsed = currentTime - startTime
-      const progress = Math.min(elapsed / duration, 1)
-      // Ease out cubic
-      const ease = 1 - Math.pow(1 - progress, 3)
-
-      setCount100(Math.round(ease * 100))
-      setCount15(Math.round(ease * 15))
-
-      if (progress < 1) {
-        frameId = requestAnimationFrame(animate)
-      }
-    }
-
-    frameId = requestAnimationFrame(animate)
-    return () => cancelAnimationFrame(frameId)
-  }, [isVisible])
-
   const interactiveItems = [
     {
       title: "Innovation",
       href: "#services",
       content:
         "Pioneering advanced engineering methodologies, sustainable building techniques, and smart construction technologies to build the future of the Kingdom with unmatched precision.",
-    },
-    {
-      title: "A strong foundation",
-      href: "#about",
-      content:
-        "Rooted in over 15 years of industry excellence, strictly adhering to the Saudi Building Code (SBC) and delivering structural integrity that stands the test of time.",
     },
   ]
 
@@ -130,7 +77,7 @@ export const BuildingForTheBest: React.FC<BuildingForTheBestProps> = ({ classNam
       style={{ background: "linear-gradient(135deg, #f1f3fc 0%, #e4e8f8 45%, #cdd4f1 100%)" }}
     >
       <div className="max-w-[1312px] mx-auto w-full relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-start">
           {/* ── LEFT COLUMN: Heading, Editorial Copy & Interactive Links ──── */}
           <div className="lg:col-span-5 xl:col-span-4 z-10">
             <h2 className="text-4xl sm:text-5xl lg:text-[54px] xl:text-[62px] font-normal leading-[1.08] text-slate-900 tracking-tight">
@@ -188,46 +135,6 @@ export const BuildingForTheBest: React.FC<BuildingForTheBestProps> = ({ classNam
                   </div>
                 )
               })}
-            </div>
-          </div>
-
-          {/* ── CENTER COLUMN: Blank Column to accommodate Center Building on Large Screens ── */}
-          <div className="hidden lg:block lg:col-span-3 xl:col-span-4 pointer-events-none" />
-
-          {/* ── RIGHT COLUMN: Stacked KPI Stats & Counters ──────────────── */}
-          <div className="lg:col-span-4 xl:col-span-4 flex flex-col justify-center z-10 lg:pl-10 xl:pl-16">
-            <div className="max-w-[340px] w-full space-y-7 sm:space-y-9">
-              {/* Stat 1: 100% SBC Compliant */}
-              <div>
-                <div className="text-5xl sm:text-6xl xl:text-[72px] font-light leading-none tracking-tight text-slate-900 font-sans">
-                  {isVisible ? `${count100}%` : "100%"}
-                </div>
-                <p className="text-xs sm:text-[13px] font-medium tracking-wide text-slate-600 uppercase mt-2.5 sm:mt-3">
-                  SBC Compliant
-                </p>
-
-              </div>
-
-              {/* Stat 2: 0 Defect Measures */}
-              <div>
-                <div className="text-5xl sm:text-6xl xl:text-[72px] font-light leading-none tracking-tight text-slate-900 font-sans">
-                  0
-                </div>
-                <p className="text-xs sm:text-[13px] font-medium tracking-wide text-slate-600 uppercase mt-2.5 sm:mt-3">
-                  Defect Measures
-                </p>
-
-              </div>
-
-              {/* Stat 3: 15 Years Experience */}
-              <div>
-                <div className="text-5xl sm:text-6xl xl:text-[72px] font-light leading-none tracking-tight text-slate-900 font-sans">
-                  {isVisible ? count15 : 15}
-                </div>
-                <p className="text-xs sm:text-[13px] font-medium leading-relaxed tracking-wide text-slate-600 uppercase mt-2.5 sm:mt-3 max-w-[240px]">
-                  Team of 15+ years of experience in Construction Industry
-                </p>
-              </div>
             </div>
           </div>
         </div>

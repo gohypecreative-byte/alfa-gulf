@@ -1,0 +1,60 @@
+.copyContrast {
+  position: absolute;
+  z-index: -10;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to top, rgb(2 6 23 / 78%) 0%, rgb(2 6 23 / 66%) 26%, transparent 64%);
+}
+
+@media (min-width: 48rem) {
+  .copyContrast {
+    background: radial-gradient(
+      ellipse max(48rem, 55vw) 65% at 14% 100%,
+      rgb(2 6 23 / 82%) 0%,
+      rgb(2 6 23 / 67%) 47%,
+      transparent 100%
+    );
+  }
+}
+
+.headline {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+
+.headline:first-child {
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .headline {
+    opacity: 0;
+    animation: show-headline 20s linear infinite backwards;
+  }
+
+  .headline:nth-child(2) { animation-delay: 5s; }
+  .headline:nth-child(3) { animation-delay: 10s; }
+  .headline:nth-child(4) { animation-delay: 15s; }
+
+  .headlines:hover .headline,
+  div:focus-within > .headlines .headline {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes show-headline {
+  0%, 24% {
+    opacity: 0;
+    visibility: visible;
+  }
+
+  2%, 22% {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  25%, 100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}

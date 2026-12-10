@@ -17,17 +17,17 @@ const CATEGORIES = [
     title: "Construction",
     subtitle: "Civil & Structural Engineering",
     description:
-      "Turnkey commercial complexes, industrial plants, and certified structural steel erection engineered to Saudi Building Code standards.",
+      "Turnkey commercial complexes, industrial plants, and structural steel erection.",
     image: "/services/construction-overview-generated.webp",
     alt: "Engineers beside a modern building under construction",
     href: "/services/commercial-projects",
   },
   {
     number: "02",
-    title: "IT & Technology",
+    title: "IT Infrastructure & CCTV",
     subtitle: "Smart Systems & Digital Infrastructure",
     description:
-      "Mission-critical tier datacenters, intelligent BMS automation, high-speed fiber networks, and integrated enterprise security ecosystems.",
+      "Data centre installation, networking, equipment supply, and CCTV and security systems.",
     image: "/services/cctv/cloud_server_infrastructure.jpg",
     alt: "Server racks and network infrastructure in a data centre",
     href: "/services/cctv-it-sales",

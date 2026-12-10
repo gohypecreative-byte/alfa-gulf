@@ -87,19 +87,19 @@ export function ITWorkplaceView({ data }: { data: ITWorkplaceData }) {
                 <div className="flex items-center gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-brand shrink-0" />
                   <span className="text-xs sm:text-sm text-zinc-700 font-medium">
-                    Teams & Zoom Rooms Certified Integration
+                    Teams & Zoom Rooms Integration
                   </span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-brand shrink-0" />
                   <span className="text-xs sm:text-sm text-zinc-700 font-medium">
-                    24/7 Managed IT Support & Maintenance SLAs
+                    Managed IT Support & Maintenance
                   </span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-brand shrink-0" />
                   <span className="text-xs sm:text-sm text-zinc-700 font-medium">
-                    SASO & CITC Compliant Logistics Supply
+                    Hardware Procurement & Logistics
                   </span>
                 </div>
               </div>
@@ -142,7 +142,7 @@ export function ITWorkplaceView({ data }: { data: ITWorkplaceData }) {
                 <Headphones className="w-4 h-4" />
               </div>
               <h3 className="text-base font-semibold text-zinc-950">Managed Helpdesk SLAs</h3>
-              <p className="text-xs text-zinc-600 leading-relaxed">Dedicated certified engineers providing 24/7 on-site and remote IT operations.</p>
+              <p className="text-xs text-zinc-600 leading-relaxed">On-site and remote IT support.</p>
             </div>
             <div className="p-6 rounded-2xl bg-white border border-zinc-200/80 space-y-2 shadow-xs">
               <div className="w-8 h-8 rounded-lg bg-sky-50 text-brand flex items-center justify-center">
@@ -293,7 +293,7 @@ export function ITWorkplaceView({ data }: { data: ITWorkplaceData }) {
               </div>
               <div className="p-5 rounded-xl bg-white border border-zinc-200/80 space-y-2 shadow-xs">
                 <span className="text-xs font-mono text-brand font-bold uppercase">Phase 04</span>
-                <h5 className="font-semibold text-zinc-900 text-sm">24/7 SLA Operations</h5>
+                <h5 className="font-semibold text-zinc-900 text-sm">Network Operations</h5>
                 <p className="text-xs text-zinc-600 leading-relaxed">
                   Helpdesk ticket monitoring, warranty handling, and resident engineer support.
                 </p>

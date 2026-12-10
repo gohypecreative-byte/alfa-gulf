@@ -5,7 +5,7 @@ import { SUB_SERVICES_DATA } from "@/data/services/sub-services"
 
 export const metadata: Metadata = {
   title: "CCTV Surveillance Systems | Alfa Gulf IT Solutions",
-  description: "High-definition 4K IP security cameras and Civil Defense video retention systems in Saudi Arabia.",
+  description: "High-definition 4K IP security cameras and video storage systems in Saudi Arabia.",
 }
 
 export default function CctvSubPage() {

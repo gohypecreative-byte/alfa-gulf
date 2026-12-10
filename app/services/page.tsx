@@ -8,12 +8,12 @@ import { ArrowRight, ArrowUpRight, Phone, Mail, MapPin, Building2, Network, Pack
 export const metadata: Metadata = {
   title: "Specialized Services & Divisions | Alfa Gulf Construction & Technologies",
   description:
-    "Explore Alfa Gulf's construction, engineering, smart building integration, and turnkey office IT services across Saudi Arabia.",
+    "Explore construction, IT infrastructure, CCTV, maintenance contracts and B2B supply from Alfa Gulf across Saudi Arabia.",
 }
 
 const divisionDetails = [
   { title: "Construction services", description: "From the first foundations to the final fit-out. Civil works, building systems, and specialist contracting for every stage of your project.", icon: Building2, short: "Build" },
-  { title: "IT solutions", description: "Connected workplaces, secure infrastructure, and technology that supports your daily operations.", icon: Network, short: "Connect" },
+  { title: "IT infrastructure & CCTV", description: "Data centre installation, networking, equipment supply, CCTV and security systems, and ongoing IT maintenance.", icon: Network, short: "IT infrastructure & CCTV" },
   { title: "General trading", description: "Materials, equipment, and workplace essentials sourced to keep your projects moving.", icon: Package, short: "Supply" },
 ]
 
@@ -25,7 +25,7 @@ export default function ServicesIndexPage() {
           <p className="mb-5 text-sm font-medium text-brand">Our services</p>
           <div className="grid items-end gap-7 lg:grid-cols-[1.25fr_1fr] lg:gap-20">
             <h1 className="max-w-3xl text-[42px] font-medium leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">Built around<br />your project.</h1>
-            <p className="max-w-lg text-base leading-relaxed text-slate-600 sm:text-lg">Construction expertise, connected technology, and dependable supply. Explore all {SERVICE_DIVISIONS.reduce((total, division) => total + division.items.length, 0)} services across our three divisions.</p>
+            <p className="max-w-lg text-base leading-relaxed text-slate-600 sm:text-lg">Explore construction, MEP and fire fighting, IT infrastructure, CCTV and security systems, and B2B trading and supply. For ongoing support, see <Link href="/services/it-solutions/managed-services" className="font-semibold text-brand underline underline-offset-4">maintenance and Annual Maintenance Contracts</Link>.</p>
           </div>
           <nav aria-label="Service divisions" className="content-gap-top grid gap-3 sm:grid-cols-3">
             {SERVICE_DIVISIONS.map((division, index) => {

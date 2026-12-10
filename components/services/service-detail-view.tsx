@@ -54,26 +54,28 @@ export function ServiceDetailView({ data }: ServiceDetailViewProps) {
       </section>
 
       {/* ── 2. KEY METRICS & BENCHMARKS ── */}
-      <section className="section-space px-6 sm:px-10 lg:px-16  border-zinc-200/80">
-        <div className="max-w-[1312px] mx-auto w-full">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-12">
-            {data.stats.map((stat, idx) => (
-              <div key={idx} className="space-y-3">
-                <div className="text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight text-zinc-950 font-sans">
-                  {stat.num}
-                </div>
+      {data.stats.length > 0 && (
+        <section className="section-space px-6 sm:px-10 lg:px-16  border-zinc-200/80">
+          <div className="max-w-[1312px] mx-auto w-full">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-12">
+              {data.stats.map((stat, idx) => (
+                <div key={idx} className="space-y-3">
+                  <div className="text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight text-zinc-950 font-sans">
+                    {stat.num}
+                  </div>
 
-                <h4 className="text-xs sm:text-[13px] font-semibold tracking-wide text-zinc-900 uppercase">
-                  {stat.label}
-                </h4>
-                <p className="text-xs text-zinc-500 font-normal leading-relaxed">
-                  {stat.desc}
-                </p>
-              </div>
-            ))}
+                  <h4 className="text-xs sm:text-[13px] font-semibold tracking-wide text-zinc-900 uppercase">
+                    {stat.label}
+                  </h4>
+                  <p className="text-xs text-zinc-500 font-normal leading-relaxed">
+                    {stat.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* ── 3. OPERATING APPROACH & INTERACTIVE ACCORDION ── */}
       <section className="section-space px-6 sm:px-10 lg:px-16  border-zinc-200/80">
@@ -290,7 +292,7 @@ export function ServiceDetailView({ data }: ServiceDetailViewProps) {
               </h2>
               <p className="text-sm sm:text-base text-zinc-600 font-normal leading-relaxed">
                 Submit architectural plans, tender packages, or schedule a technical
-                consultation with our certified project managers.
+                consultation with our project managers.
               </p>
             </div>
 

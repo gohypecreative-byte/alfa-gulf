@@ -14,9 +14,9 @@ export default function Home() {
 
       <section id="vision2030" aria-labelledby="vision2030-heading" className="section-space scroll-mt-24 bg-brand-soft px-6 sm:px-10 lg:px-16">
         <div className="mx-auto grid max-w-[1312px] gap-6 md:grid-cols-2 md:items-center md:gap-12">
-          <h1 id="vision2030-heading" className="text-3xl font-medium tracking-tight text-brand sm:text-4xl">
+          <h2 id="vision2030-heading" className="text-3xl font-medium tracking-tight text-brand sm:text-4xl">
             Building towards Saudi Vision 2030
-          </h1>
+          </h2>
           <p className="max-w-xl text-base leading-7 text-slate-700">
             From Al Khobar, Alfa Gulf aims to support Saudi Arabia&apos;s future
             through sustainable construction, reliable technology infrastructure,
@@ -34,7 +34,7 @@ export default function Home() {
       {/* Services across construction, IT, and general trading */}
       <HomeServices />
 
-      {/* 4. Building for the Best Section (Stats & Architectural Facade) */}
+      {/* 4. Building for the Best Section (Architectural Facade) */}
       <BuildingForTheBest />
 
       {/* 5. Scroll Image Text Reveal with Mouse Follower */}

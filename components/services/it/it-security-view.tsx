@@ -62,13 +62,13 @@ export function ITSecurityView({ data, hero }: { data: ITSecurityData; hero?: Re
                 <div className="flex items-center gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-brand shrink-0" />
                   <span className="text-xs sm:text-sm text-zinc-700 font-medium">
-                    Saudi Civil Defense & MOI Compliant
+                    IP Video Surveillance
                   </span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-brand shrink-0" />
                   <span className="text-xs sm:text-sm text-zinc-700 font-medium">
-                    90-Day RAID-6 Video Storage Retention
+                    RAID-6 Video Storage
                   </span>
                 </div>
                 <div className="flex items-center gap-2.5">
@@ -80,7 +80,7 @@ export function ITSecurityView({ data, hero }: { data: ITSecurityData; hero?: Re
                 <div className="flex items-center gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-brand shrink-0" />
                   <span className="text-xs sm:text-sm text-zinc-700 font-medium">
-                    24/7 Control Room Integration
+                    Control Room Integration
                   </span>
                 </div>
               </div>
@@ -159,7 +159,7 @@ export function ITSecurityView({ data, hero }: { data: ITSecurityData; hero?: Re
           <div className="mb-12 space-y-2">
 
             <h2 className="text-2xl sm:text-4xl font-normal tracking-tight text-zinc-950">
-              System Specifications & Retention Benchmarks
+              System Specifications
             </h2>
           </div>
 
@@ -191,9 +191,9 @@ export function ITSecurityView({ data, hero }: { data: ITSecurityData; hero?: Re
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-4">
               <div className="p-6 rounded-2xl bg-sky-50/50 border border-sky-100 space-y-3">
                 <ShieldCheck className="w-6 h-6 text-brand" />
-                <h4 className="font-semibold text-zinc-900 text-base">Saudi MOI Compliant</h4>
+                <h4 className="font-semibold text-zinc-900 text-base">Video Storage & Camera Placement</h4>
                 <p className="text-xs text-zinc-600 leading-relaxed">
-                  90-day RAID-6 storage retention and camera placement conforming strictly to Ministry of Interior directives.
+                  RAID-6 video storage and camera placement planning.
                 </p>
               </div>
               <div className="p-6 rounded-2xl bg-sky-50/50 border border-sky-100 space-y-3">
@@ -205,16 +205,16 @@ export function ITSecurityView({ data, hero }: { data: ITSecurityData; hero?: Re
               </div>
               <div className="p-6 rounded-2xl bg-sky-50/50 border border-sky-100 space-y-3">
                 <ShieldCheck className="w-6 h-6 text-brand" />
-                <h4 className="font-semibold text-zinc-900 text-base">HCIS Security Directives</h4>
+                <h4 className="font-semibold text-zinc-900 text-base">Perimeter Security</h4>
                 <p className="text-xs text-zinc-600 leading-relaxed">
-                  High Commission for Industrial Security (HCIS) Class 1/2/3 perimeter protection standards.
+                  Perimeter protection with anti-climb fencing and controlled access points.
                 </p>
               </div>
               <div className="p-6 rounded-2xl bg-sky-50/50 border border-sky-100 space-y-3">
                 <ShieldCheck className="w-6 h-6 text-brand" />
-                <h4 className="font-semibold text-zinc-900 text-base">SASO Testing Certified</h4>
+                <h4 className="font-semibold text-zinc-900 text-base">Outdoor Hardware</h4>
                 <p className="text-xs text-zinc-600 leading-relaxed">
-                  Hardware tested for SASO electrical safety and IP67 weather resistance in desert environments.
+                  Outdoor camera housings for exposed locations.
                 </p>
               </div>
             </div>

@@ -89,7 +89,7 @@ export function SubServiceDetailView({ data, showShowcase = true }: SubServiceVi
                 <div className="flex items-center gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-brand shrink-0" />
                   <span className="text-xs sm:text-sm text-zinc-700 font-medium">
-                    Saudi Building Code (SBC) Certified
+                    Structural Engineering
                   </span>
                 </div>
                 <div className="flex items-center gap-2.5">
@@ -198,13 +198,13 @@ export function SubServiceDetailView({ data, showShowcase = true }: SubServiceVi
               </h2>
 
               <p className="text-sm sm:text-base text-zinc-600 font-normal leading-relaxed">
-                Every project executed by Alfa Gulf undergoes continuous third-party testing, on-site quality assurance audits, and strict occupational safety monitoring to guarantee compliance with Saudi Civil Defense and municipal regulations.
+                Project quality checks include testing, site inspections and occupational safety monitoring.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                 {(data.complianceItems || [
-                  "Saudi Building Code (SBC 201 / 801) Certified",
-                  "Saudi Civil Defense (Salama) Compliant",
+                  "Structural Design and Inspection",
+                  "Fire Safety Coordination",
                   "Full Material Mill Test Certifications (MTR)",
                   "Continuous Inspection Test Reports (ITR)",
                   "Daily Tool-Box Safety & Zero-Harm Culture",

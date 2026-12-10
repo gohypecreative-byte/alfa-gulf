@@ -5,7 +5,7 @@ import Link from "next/link"
 import { ServicesStackInteractor, type MenuItem } from "@/components/ui/connoisseur-stack-interactor"
 import { SERVICE_DIVISIONS } from "@/lib/services"
 
-const labels = ["Construction", "IT solutions", "General trading"]
+const labels = ["Construction", "IT infrastructure & CCTV", "General trading"]
 const descriptions = [
   "From foundations to finishing touches, ALFA GULF CONTRACTING delivers construction and building systems for your project.",
   "ALFA GULF CONTRACTING connects your workplace with secure infrastructure, integrated technology, and ongoing IT support.",

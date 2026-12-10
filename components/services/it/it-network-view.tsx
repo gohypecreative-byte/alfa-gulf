@@ -87,7 +87,7 @@ export function ITNetworkView({ data }: { data: ITNetworkData }) {
                 <div className="flex items-center gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-brand shrink-0" />
                   <span className="text-xs sm:text-sm text-zinc-700 font-medium">
-                    NCA ECC & SAMA Cybersecurity Approved
+                    Network Security Controls
                   </span>
                 </div>
                 <div className="flex items-center gap-2.5">
@@ -237,11 +237,11 @@ export function ITNetworkView({ data }: { data: ITNetworkData }) {
                 </div>
                 <div className="flex items-center gap-2.5">
                   <ShieldAlert className="w-4 h-4 text-brand shrink-0" />
-                  <span className="text-xs sm:text-sm text-zinc-700 font-medium">24/7 Security Operations Center (SOC)</span>
+                  <span className="text-xs sm:text-sm text-zinc-700 font-medium">Security Operations Center (SOC)</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <ShieldAlert className="w-4 h-4 text-brand shrink-0" />
-                  <span className="text-xs sm:text-sm text-zinc-700 font-medium">Fluke Tested & Certified Cable Drops</span>
+                  <span className="text-xs sm:text-sm text-zinc-700 font-medium">Cable Drop Testing</span>
                 </div>
               </div>
             </div>
@@ -304,7 +304,7 @@ export function ITNetworkView({ data }: { data: ITNetworkData }) {
 
             <div className="p-6 rounded-2xl bg-white border border-zinc-200/80 space-y-3 shadow-xs">
               <span className="text-xs font-mono text-brand font-bold uppercase">Continuous SOC</span>
-              <h4 className="text-lg font-semibold text-zinc-900">24/7 SIEM Threat Isolation</h4>
+              <h4 className="text-lg font-semibold text-zinc-900">SIEM Monitoring</h4>
               <p className="text-xs text-zinc-600 leading-relaxed">
                 Centralized syslog monitoring with AI automated endpoint containment responding to anomalies within 15 minutes.
               </p>

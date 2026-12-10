@@ -24,7 +24,7 @@ const DIVISIONS = [
   },
   {
     title: "Steel Structure & Fire Proofing",
-    desc: "Industrial structural steel fabrication & UL certified fireproofing.",
+    desc: "Industrial structural steel fabrication & passive fireproofing.",
     href: "/services/steel-structures",
     icon: Flame,
   },
@@ -48,7 +48,7 @@ const DIVISIONS = [
   },
   {
     title: "Building Material Supplies",
-    desc: "Direct procurement of certified structural steel, rebar & concrete.",
+    desc: "Direct procurement of structural steel, rebar & concrete.",
     href: "/services/building-materials",
     icon: Package,
   },

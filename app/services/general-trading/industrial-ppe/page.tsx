@@ -4,7 +4,7 @@ import { SUB_SERVICES_DATA } from "@/data/services/sub-services"
 
 export const metadata: Metadata = {
   title: "Industrial Safety Gear & PPE | Alfa Gulf General Trading",
-  description: "Certified safety helmets, high-vis vests, steel-toe boots, and fall protection in Saudi Arabia.",
+  description: "Safety helmets, high-vis vests, steel-toe boots, and fall protection in Saudi Arabia.",
 }
 
 export default function IndustrialPpeSubPage() {

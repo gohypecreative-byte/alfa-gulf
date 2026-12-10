@@ -7,25 +7,15 @@ export const SERVICES_DATA: Record<string, ServiceDetailData> = {
     category: "CIVIL & COMMERCIAL CONTRACTING",
     headline: "Engineering modern corporate towers and commercial landmarks.",
     summary:
-      "Alfa Gulf delivers turnkey engineering, procurement, and construction (EPC) solutions for multi-story office headquarters, mixed-use commercial developments, logistics hubs, and retail destinations across Saudi Arabia, fully certified to SBC 201 and international safety standards.",
+      "Alfa Gulf delivers turnkey engineering, procurement, and construction (EPC) solutions for multi-story office headquarters, mixed-use commercial developments, logistics hubs, and retail destinations across Saudi Arabia.",
     heroImage: "/services/commercial_projects.jpg",
     heroImageCaption:
       "Turnkey structural and civil execution for commercial office towers and corporate headquarters in Riyadh.",
     stats: [
       {
-        num: "50+",
-        label: "Commercial Deliveries",
-        desc: "High-spec towers, commercial complexes & logistics hubs",
-      },
-      {
-        num: "100%",
-        label: "SBC 201 Compliance",
-        desc: "Saudi Building Code structural & seismic engineering",
-      },
-      {
         num: "ISO",
         label: "9001 & 45001",
-        desc: "Certified QA/QC and occupational safety standards",
+        desc: "Quality checks and occupational safety procedures",
       },
       {
         num: "EPC",
@@ -96,8 +86,8 @@ export const SERVICES_DATA: Record<string, ServiceDetailData> = {
     complianceDesc:
       "Every project follows strict Quality Assurance and HSE protocols, with dedicated on-site inspectors verifying concrete pour temperatures, rebar ties, and fire barrier integrity.",
     complianceItems: [
-      "Saudi Building Code (SBC 201 / 801) Certified",
-      "Saudi Civil Defense (Salama) Compliant",
+      "Structural Design and Inspection",
+      "Fire Safety Coordination",
       "Full Material Mill Test Certifications (MTR)",
       "Continuous Third-Party Concrete Slump & Cube Testing",
       "Daily Tool-Box Safety Talks and Zero-Harm HSE Culture",
@@ -122,21 +112,6 @@ export const SERVICES_DATA: Record<string, ServiceDetailData> = {
     heroImageCaption:
       "Bespoke private villas and gated residential compounds engineered with luxury architectural finishes in Riyadh.",
     stats: [
-      {
-        num: "100+",
-        label: "Luxury Residences",
-        desc: "Bespoke private villas & master compound developments",
-      },
-      {
-        num: "100%",
-        label: "SBC Compliant",
-        desc: "Saudi Building Code residential structural standards",
-      },
-      {
-        num: "Grade A",
-        label: "Finish Quality",
-        desc: "Custom imported marble, architectural woodwork & thermal glass",
-      },
       {
         num: "Smart",
         label: "Home Integration",
@@ -202,7 +177,7 @@ export const SERVICES_DATA: Record<string, ServiceDetailData> = {
       },
     ],
     complianceEyebrow: "03 // Quality & Material Integrity",
-    complianceHeading: "Certified materials designed for Saudi climate endurance.",
+    complianceHeading: "Material selection and installation checks.",
     complianceDesc:
       "Residential projects in Saudi Arabia face severe thermal cycles. We implement premium waterproofing and insulation systems that protect your home against heat and ground moisture for decades.",
     complianceItems: [
@@ -233,24 +208,9 @@ export const SERVICES_DATA: Record<string, ServiceDetailData> = {
       "Integrated mechanical, electrical, and plumbing engineering executed to highest Saudi standards.",
     stats: [
       {
-        num: "100%",
-        label: "Code Compliance",
-        desc: "Strict adherence to SEC, NWC, and SBC standards",
-      },
-      {
         num: "BIM",
         label: "LOD 400 Coordination",
         desc: "Zero-clash 3D modeling before on-site fabrication",
-      },
-      {
-        num: "Civil",
-        label: "Defense Approved",
-        desc: "Full NFPA and Saudi Civil Defense fire protection",
-      },
-      {
-        num: "Tier",
-        label: "Engineered Systems",
-        desc: "Industrial, commercial & mission-critical reliability",
       },
     ],
     overviewEyebrow: "01 // Engineering Excellence",
@@ -271,7 +231,7 @@ export const SERVICES_DATA: Record<string, ServiceDetailData> = {
       {
         title: "Fire Protection & Life Safety",
         content:
-          "Automatic sprinkler systems, FM-200 clean agent gas suppression for data rooms, fire hose reels, and UL/FM certified diesel fire pumps.",
+          "Automatic sprinkler systems, FM-200 clean agent gas suppression for data rooms, fire hose reels, and diesel fire pumps.",
       },
     ],
     overviewImage: "/services/chilled_water_plant.jpg",
@@ -298,7 +258,7 @@ export const SERVICES_DATA: Record<string, ServiceDetailData> = {
       {
         num: "04",
         title: "Fire Protection & Life Safety",
-        desc: "NFPA-compliant wet pipe sprinklers, pre-action systems, fire hydrants, and integrated smoke evacuation ventilation.",
+        desc: "wet pipe sprinklers, pre-action systems, fire hydrants, and integrated smoke evacuation ventilation.",
       },
       {
         num: "05",
@@ -308,11 +268,11 @@ export const SERVICES_DATA: Record<string, ServiceDetailData> = {
       {
         num: "06",
         title: "Testing, Adjusting & Balancing (TAB)",
-        desc: "Rigorous electrical Megger testing, hydraulic pressure testing, and certified NEBB/AABC air balancing before project handover.",
+        desc: "Rigorous electrical Megger testing, hydraulic pressure testing, and air balancing before project handover.",
       },
     ],
     complianceEyebrow: "03 // Standards & Certifications",
-    complianceHeading: "Fully certified by SEC, NWC, and Saudi Civil Defense.",
+    complianceHeading: "Testing and commissioning for building services.",
     complianceDesc:
       "All installations strictly follow Saudi Electricity Company (SEC) technical specifications, National Water Company (NWC) codes, and NFPA fire safety standards.",
     complianceItems: [
@@ -335,34 +295,13 @@ export const SERVICES_DATA: Record<string, ServiceDetailData> = {
     divisionNum: "04",
     divisionTitle: "Steel Structure & Fire Proofing",
     category: "INDUSTRIAL & STRUCTURAL ENGINEERING",
-    headline: "Engineered structural steel fabrication and certified fireproofing.",
+    headline: "Engineered structural steel fabrication and passive fireproofing.",
     summary:
-      "Alfa Gulf specializes in heavy structural steel erection, industrial warehouse frameworks, long-span roof trusses, and UL-certified intumescent fireproofing coatings, delivering industrial strength and civil defense compliance across the Kingdom.",
+      "Alfa Gulf specializes in heavy structural steel erection, industrial warehouse frameworks, long-span roof trusses, and intumescent fireproofing coatings, delivering industrial strength and civil defense compliance across the Kingdom.",
     heroImage: "/services/steel_structures.jpg",
     heroImageCaption:
-      "Heavy industrial structural steel erection and UL-certified fire protection coatings on site.",
-    stats: [
-      {
-        num: "1,000+",
-        label: "Tons Erected",
-        desc: "Industrial structural frames, trusses & crane gantries",
-      },
-      {
-        num: "UL 263",
-        label: "Certified Coatings",
-        desc: "1 to 3 hour fire-rated intumescent protection",
-      },
-      {
-        num: "AISC",
-        label: "Standards Compliant",
-        desc: "Precision fabrication, bolting and certified welding",
-      },
-      {
-        num: "100%",
-        label: "Civil Defense Approved",
-        desc: "Approved testing laboratory certificates for all coatings",
-      },
-    ],
+      "Heavy industrial structural steel erection and fire protection coatings on site.",
+    stats: [],
     overviewEyebrow: "01 // Structural Integrity",
     overviewHeading: "Built for extreme spans, heavy loads, and life safety.",
     overviewDesc:
@@ -374,14 +313,14 @@ export const SERVICES_DATA: Record<string, ServiceDetailData> = {
           "Pre-engineered steel buildings (PEB), custom built-up sections, mezzanine decks, and crane-supporting frameworks fabricated to AISC standards.",
       },
       {
-        title: "UL-Certified Intumescent & Cementitious Coatings",
+        title: "Intumescent & Cementitious Coatings",
         content:
-          "Passive fireproofing systems applied by certified applicators. Intumescent thin-film coatings expand under heat to insulate steel for up to 180 minutes.",
+          "Passive fireproofing systems for structural steel. Intumescent thin-film coatings expand under heat to insulate steel.",
       },
       {
         title: "Non-Destructive Testing (NDT) QA/QC",
         content:
-          "Ultrasonic testing (UT), magnetic particle inspection (MPI), and radiographic testing of full-penetration welds ensure zero defects.",
+          "Ultrasonic testing (UT), magnetic particle inspection (MPI), and radiographic testing of full-penetration welds are used to detect defects.",
       },
     ],
     overviewImage: "/services/steel_rebar_supply.jpg",
@@ -421,17 +360,17 @@ export const SERVICES_DATA: Record<string, ServiceDetailData> = {
         desc: "Sa 2.5 grit blasting, zinc-rich epoxy primers, and polyurethane topcoats ensuring corrosion resistance in Saudi ambient humidity.",
       },
     ],
-    complianceEyebrow: "03 // Rigorous Certification",
-    complianceHeading: "Verified by third-party testing labs and Saudi Civil Defense.",
+    complianceEyebrow: "03 // Inspection & Testing",
+    complianceHeading: "Steel and coating inspection.",
     complianceDesc:
-      "Every dry film thickness (DFT) reading and magnetic gauge inspection is documented in certified inspection test reports (ITR) required for municipal handover.",
+      "Dry film thickness readings and magnetic gauge inspections can be recorded in inspection reports.",
     complianceItems: [
       "AISC 360 Specification for Structural Steel Buildings",
-      "AWS D1.1 Structural Welding Code Certified Welders",
+      "Structural Welding Inspections",
       "UL 263 / ASTM E119 Fire Resistance Ratings",
-      "Saudi Civil Defense Official Approval Letters",
+      "Fireproofing Submittal Documentation",
       "Magnetic DFT Thickness Gauge Verification Reports",
-      "Full Mill Test Certificates for S275 / S355 Structural Steel",
+      "Structural Steel Mill Test Report Review",
     ],
     complianceImage: "/safety/teamwork_structural.jpg",
     relatedDivisions: [
@@ -453,19 +392,9 @@ export const SERVICES_DATA: Record<string, ServiceDetailData> = {
       "Turnkey executive interior fit-outs with premium acoustic ceilings, custom millwork, and lighting in Riyadh.",
     stats: [
       {
-        num: "45+",
-        label: "Fit-Out Projects",
-        desc: "Corporate HQs, luxury retail flagships & commercial spaces",
-      },
-      {
         num: "LOD 350",
         label: "Interior Detailing",
         desc: "Shop drawing coordination and millwork fabrication",
-      },
-      {
-        num: "Acoustic",
-        label: "STC 50+ Certified",
-        desc: "Sound attenuation partitions for executive privacy",
       },
       {
         num: "Turnkey",
@@ -513,7 +442,7 @@ export const SERVICES_DATA: Record<string, ServiceDetailData> = {
       {
         num: "03",
         title: "Acoustic Engineering & Ceilings",
-        desc: "Bespoke acoustic baffling, wood slat ceiling systems, perforated gypsum boards, and NRC-certified acoustic ceiling tiles.",
+        desc: "Bespoke acoustic baffling, wood slat ceiling systems, perforated gypsum boards, and acoustic ceiling tiles.",
       },
       {
         num: "04",
@@ -557,41 +486,26 @@ export const SERVICES_DATA: Record<string, ServiceDetailData> = {
     category: "ENTERPRISE IT INFRASTRUCTURE & SECURITY",
     headline: "Mission-critical surveillance, AI analytics, and smart digital systems.",
     summary:
-      "Alfa Gulf’s technology division delivers enterprise-grade IP CCTV video surveillance, biometric access control, optical fiber structured cabling, Tier-certified data center builds, and smart building automation compliant with Saudi Civil Defense and HCIS requirements.",
+      "Alfa Gulf’s technology division delivers enterprise-grade IP CCTV video surveillance, biometric access control, optical fiber structured cabling, data center builds, and smart building automation.",
     heroImage: "/services/cctv_it_services.jpg",
     heroImageCaption:
       "Enterprise security monitoring, AI camera networks, and data center infrastructure in Saudi Arabia.",
     stats: [
       {
-        num: "1,500+",
-        label: "Cameras Deployed",
-        desc: "AI-powered 4K IP security surveillance systems",
-      },
-      {
-        num: "100%",
-        label: "Civil Defense Approved",
-        desc: "Compliant with Kingdom surveillance retention mandates",
-      },
-      {
-        num: "Tier III",
-        label: "Data Center Ready",
-        desc: "Precision cooling, UPS backup and structured cabling",
-      },
-      {
         num: "10 Gbps",
         label: "Fiber Backbones",
-        desc: "OM4 / OS2 certified high-speed structured cabling",
+        desc: "OM4 / OS2 structured cabling",
       },
     ],
     overviewEyebrow: "01 // Smart Infrastructure",
     overviewHeading: "Intelligent digital backbones powering modern commercial assets.",
     overviewDesc:
-      "Digital connectivity and physical security are inseparable. We design and install high-density network cabling, redundant server rooms, and AI-driven surveillance platforms that provide proactive site visibility, access accountability, and uninterruptible uptime.",
+      "Digital connectivity and physical security are inseparable. We design and install high-density network cabling, redundant server rooms, and AI-driven surveillance platforms for site monitoring and access tracking.",
     accordionItems: [
       {
-        title: "AI Video Surveillance & Retention Servers",
+        title: "AI Video Surveillance & Storage Servers",
         content:
-          "High-definition IP cameras equipped with facial recognition, license plate recognition (LPR), perimeter intrusion detection, and RAID-6 storage servers conforming to Saudi 90-day video retention laws.",
+          "High-definition IP cameras equipped with facial recognition, license plate recognition (LPR), perimeter intrusion detection, and RAID-6 storage servers.",
       },
       {
         title: "Biometric & RFID Access Control",
@@ -623,7 +537,7 @@ export const SERVICES_DATA: Record<string, ServiceDetailData> = {
       {
         num: "03",
         title: "Structured Cabling & Fiber Optics",
-        desc: "Cat6A shielded copper cabling, multi-mode and single-mode optical fiber splicing, patch panels, and Fluke Networks certification.",
+        desc: "Cat6A shielded copper cabling, multi-mode and single-mode optical fiber splicing, patch panels, and cable testing.",
       },
       {
         num: "04",
@@ -642,16 +556,14 @@ export const SERVICES_DATA: Record<string, ServiceDetailData> = {
       },
     ],
     complianceEyebrow: "03 // Security Mandates",
-    complianceHeading: "Compliant with Saudi Ministry of Interior & Civil Defense standards.",
+    complianceHeading: "Surveillance design and installation.",
     complianceDesc:
-      "Our installations adhere strictly to national security regulations, including certified camera lux sensitivity, camera coverage angles, and encrypted video storage.",
+      "System design considers camera sensitivity, coverage angles and encrypted video storage.",
     complianceItems: [
-      "Saudi Civil Defense & Ministry of Interior Video Guidelines",
-      "90-Day RAID-6 Video Storage Retention Standards",
+      "Camera Placement and Coverage Planning",
       "TIA-942 Telecommunications Infrastructure for Data Centers",
-      "Fluke DTX-1800 Tested and Certified Cable Drops",
-      "24/7 Remote Diagnostics and Service Level Agreements",
-      "Certified Integration with Enterprise BMS Platforms",
+      "Cable Drop Testing",
+      "Integration with Enterprise BMS Platforms",
     ],
     complianceImage: "/services/it/it_cctv_compliance.jpg",
     relatedDivisions: [
@@ -672,16 +584,6 @@ export const SERVICES_DATA: Record<string, ServiceDetailData> = {
     heroImageCaption:
       "Architectural hardscaping, automated drip irrigation, and luxury outdoor environments in Riyadh.",
     stats: [
-      {
-        num: "30+",
-        label: "Landscape Projects",
-        desc: "Commercial plazas, gated communities & private estates",
-      },
-      {
-        num: "40%",
-        label: "Water Conservation",
-        desc: "Smart weather-sensing drip irrigation controllers",
-      },
       {
         num: "Native",
         label: "Adaptive Flora",
@@ -775,48 +677,27 @@ export const SERVICES_DATA: Record<string, ServiceDetailData> = {
     divisionNum: "08",
     divisionTitle: "Building Material Supplies",
     category: "STRUCTURAL MATERIAL PROCUREMENT & DISTRIBUTION",
-    headline: "Direct mill procurement of certified structural materials and rebar.",
+    headline: "Direct mill procurement of structural materials and rebar.",
     summary:
-      "Alfa Gulf’s material division supplies certified structural steel rebar, ready-mix concrete, thermal insulation, cement, and civil consumables directly to contractors and major infrastructure projects throughout the Kingdom with guaranteed Mill Test Certificates (MTR).",
+      "Alfa Gulf’s material division supplies structural steel rebar, ready-mix concrete, thermal insulation, cement, and civil consumables directly to contractors and major infrastructure projects throughout the Kingdom.",
     heroImage: "/services/steel_rebar_supply.jpg",
     heroImageCaption:
-      "Direct bulk procurement of ASTM and SASO certified steel rebar, concrete, and building consumables.",
-    stats: [
-      {
-        num: "10,000+",
-        label: "Tons Supplied",
-        desc: "Certified deformed steel rebar and structural sections",
-      },
-      {
-        num: "100%",
-        label: "SASO Certified",
-        desc: "Strict compliance with Saudi Standards Organization",
-      },
-      {
-        num: "24/7",
-        label: "Logistics Dispatch",
-        desc: "Heavy flatbed fleet delivering directly to job sites",
-      },
-      {
-        num: "Tier 1",
-        label: "Mill Sources",
-        desc: "Hadeed Sabic, Rajhi, and approved regional steel producers",
-      },
-    ],
+      "Direct bulk procurement of steel rebar, concrete, and building consumables.",
+    stats: [],
     overviewEyebrow: "01 // Supply Chain Assurance",
     overviewHeading: "Eliminating supply bottlenecks for Kingdom megaprojects.",
     overviewDesc:
       "Construction timelines depend on steady material flow. Alfa Gulf maintains dedicated warehousing and logistics fleets in Riyadh and Dammam, supplying high-tensile steel rebar, cement, thermal insulation, and MEP consumables with full batch traceability.",
     accordionItems: [
       {
-        title: "Certified Deformed Steel Rebar (Grade 60)",
+        title: "Deformed Steel Rebar (Grade 60)",
         content:
           "High-yield deformed steel rebar conforming to ASTM A615 / SASO 2 / ISO 6935-2, available in standard 12-meter lengths and custom cut-and-bend configurations.",
       },
       {
         title: "Ready-Mix Concrete & Specialized Admixtures",
         content:
-          "Partnership batching plants supplying OPC, SRC (sulfate resistant), and silica fume concrete with slump guarantees and temperature-controlled delivery.",
+          "Partnership batching plants supplying OPC, SRC (sulfate resistant), and silica fume concrete with slump testing and temperature-controlled delivery.",
       },
       {
         title: "Thermal & Moisture Protection Systems",
@@ -843,7 +724,7 @@ export const SERVICES_DATA: Record<string, ServiceDetailData> = {
       {
         num: "03",
         title: "Extruded Polystyrene (XPS) Insulation",
-        desc: "High compressive strength thermal insulation boards for roof decks, foundations, and cavity walls compliant with SEC thermal limits.",
+        desc: "High compressive strength thermal insulation boards for roof decks, foundations, and cavity walls.",
       },
       {
         num: "04",
@@ -864,7 +745,7 @@ export const SERVICES_DATA: Record<string, ServiceDetailData> = {
     complianceEyebrow: "03 // Quality Verification",
     complianceHeading: "Batch traceability and independent laboratory test sheets.",
     complianceDesc:
-      "No material is dispatched without a certified Mill Test Report (MTR). Our quality assurance engineers coordinate third-party tensile testing to ensure zero substandard steel reaches your job site.",
+      "Material quality checks can include mill test report review and third-party tensile testing.",
     complianceItems: [
       "SASO Quality Mark (Saudi Standards, Metrology and Quality)",
       "ASTM A615 / A615M Grade 60 Rebar Specification",
@@ -891,28 +772,7 @@ export const SERVICES_DATA: Record<string, ServiceDetailData> = {
     heroImage: "/services/hvac_division.jpg",
     heroImageCaption:
       "Central chilled water plants, cooling towers, and engineered VRF air conditioning installations.",
-    stats: [
-      {
-        num: "5,000+",
-        label: "Tons of Cooling",
-        desc: "Installed across commercial towers, hospitals & malls",
-      },
-      {
-        num: "50°C+",
-        label: "Ambient Design",
-        desc: "Engineered specifically for peak Saudi summer temperatures",
-      },
-      {
-        num: "SMACNA",
-        label: "Certified Ducting",
-        desc: "Leakage-tested galvanized sheet metal duct fabrication",
-      },
-      {
-        num: "30%",
-        label: "Energy Savings",
-        desc: "High-efficiency inverter compressors and VRF modulation",
-      },
-    ],
+    stats: [],
     overviewEyebrow: "01 // Thermal Engineering",
     overviewHeading: "Cooling systems built for relentless desert performance.",
     overviewDesc:
@@ -963,7 +823,7 @@ export const SERVICES_DATA: Record<string, ServiceDetailData> = {
       {
         num: "05",
         title: "Smoke Management & Staircase Pressurization",
-        desc: "Saudi Civil Defense certified smoke spill fans, fire-rated duct wraps, and differential pressure sensors ensuring exit escape safety.",
+        desc: "Smoke spill fans, fire-rated duct wraps, and differential pressure sensors for smoke control.",
       },
       {
         num: "06",
@@ -981,7 +841,7 @@ export const SERVICES_DATA: Record<string, ServiceDetailData> = {
       "ASHRAE 90.1 Energy Standard for Buildings",
       "Saudi Civil Defense Fire Damper & Pressurization Approvals",
       "Pressure-Tested Refrigerant Lines with Nitrogen Purging",
-      "Certified Air & Water Balancing Report Included",
+      "Air & Water Balancing Reports",
     ],
     complianceImage: "/safety/teamwork_structural.jpg",
     relatedDivisions: [
@@ -997,30 +857,15 @@ export const SERVICES_DATA: Record<string, ServiceDetailData> = {
     category: "CONTROLLED STRUCTURAL DISMANTLING & RETROFITTING",
     headline: "Safe, precision dismantling and structural rehabilitation.",
     summary:
-      "Alfa Gulf executes controlled structural demolition, robotic concrete breaking, diamond wire sawing, load-bearing modifications, and full architectural renovations with certified safety barricading and municipal environmental waste disposal permits.",
+      "Alfa Gulf executes controlled structural demolition, robotic concrete breaking, diamond wire sawing, load-bearing modifications, and full architectural renovations with site barricading and waste disposal coordination.",
     heroImage: "/services/structural_demolition.jpg",
     heroImageCaption:
       "Controlled structural demolition, concrete diamond wire cutting, and building retrofit in Riyadh.",
     stats: [
       {
-        num: "35+",
-        label: "Dismantling Scopes",
-        desc: "Commercial buildings, industrial plants & residential structures",
-      },
-      {
-        num: "Zero",
-        label: "Safety Incidents",
-        desc: "Exemplary HSE record with zero harm to adjacent properties",
-      },
-      {
         num: "Diamond",
         label: "Wire Sawing",
         desc: "Vibration-free concrete cutting for sensitive occupied buildings",
-      },
-      {
-        num: "100%",
-        label: "Municipal Permits",
-        desc: "Balady demolition permits & legal environmental dumping",
       },
     ],
     overviewEyebrow: "01 // Controlled Execution",
@@ -1084,13 +929,13 @@ export const SERVICES_DATA: Record<string, ServiceDetailData> = {
     complianceEyebrow: "03 // Safety Protocols",
     complianceHeading: "Balady permits, Civil Defense clearance, and seismic monitoring.",
     complianceDesc:
-      "All demolition operations are backed by approved engineering method statements (MSRA), real-time vibration monitoring sensors on adjacent properties, and licensed safety marshals.",
+      "Demolition planning includes method statements, vibration monitoring and site safety coordination.",
     complianceItems: [
       "Official Balady Municipality Demolition Permits",
       "Civil Defense Safety Barricade and Fire Safety Clearances",
       "Vibration Monitoring on Neighboring Structural Foundations",
       "Dust Suppression Water-Mist Cannons Operating Continuously",
-      "Certified Structural Temporary Shoring Calculations",
+      "Temporary Shoring Calculations",
       "Licensed Hazardous Material & Waste Disposal Tracking",
     ],
     complianceImage: "/safety/safety_team_site.jpg",

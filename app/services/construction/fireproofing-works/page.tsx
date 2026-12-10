@@ -4,7 +4,7 @@ import { SUB_SERVICES_DATA } from "@/data/services/sub-services"
 
 export const metadata: Metadata = {
   title: "Passive Fireproofing | Alfa Gulf Construction",
-  description: "UL-certified intumescent and cementitious fireproofing coatings for steel structures in Saudi Arabia.",
+  description: "intumescent and cementitious fireproofing coatings for steel structures in Saudi Arabia.",
 }
 
 export default function FireproofingWorksSubPage() {

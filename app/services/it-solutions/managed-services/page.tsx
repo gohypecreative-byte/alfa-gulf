@@ -4,7 +4,7 @@ import { SUB_SERVICES_DATA } from "@/data/services/sub-services"
 
 export const metadata: Metadata = {
   title: "Managed IT Services | Alfa Gulf IT Solutions",
-  description: "24/7 IT helpdesk, network monitoring, and preventative maintenance SLAs in Saudi Arabia.",
+  description: "IT helpdesk, network monitoring, and preventive maintenance in Saudi Arabia.",
 }
 
 export default function ManagedServicesSubPage() {

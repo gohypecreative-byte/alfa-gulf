@@ -5,7 +5,7 @@ import { SERVICES_DATA } from "@/data/services/divisions"
 export const metadata: Metadata = {
   title: "Building Material Supplies | Alfa Gulf Construction & Technologies",
   description:
-    "Direct mill procurement and site distribution of ASTM & SASO certified deformed steel rebar, ready-mix concrete, thermal insulation, and civil consumables in Saudi Arabia.",
+    "Direct mill procurement and site distribution of deformed steel rebar, ready-mix concrete, thermal insulation, and civil consumables in Saudi Arabia.",
 }
 
 export default function BuildingMaterialsPage() {

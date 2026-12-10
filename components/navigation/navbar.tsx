@@ -29,10 +29,11 @@ import {
 } from "lucide-react"
 
 import { SERVICE_DIVISIONS as DIVISIONS_28_DATA, type SubServiceItem } from "@/lib/services"
+import { GENERAL_INQUIRY_EMAIL } from "@/data/contact"
 export type { SubServiceItem, ServiceCategory } from "@/lib/services"
 
 const toTitleCase = (s: string) =>
-  s.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()).replace(/\bIt\b/, "IT")
+  s.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()).replace(/\bIt\b/, "IT").replace(/\bCctv\b/, "CCTV")
 
 // Real Alfa Gulf Services
 const SERVICES = [
@@ -89,13 +90,13 @@ const SERVICES = [
     title: "Steel Structure & Fire Proofing",
     category: "INDUSTRIAL",
     href: "/services/steel-structures",
-    description: "Certified intumescent coating & industrial structural steel",
-    detailText: "Industrial structural steel fabrication, erection, and UL-certified intumescent fireproofing solutions for commercial and heavy industrial assets.",
+    description: "Intumescent coating & industrial structural steel",
+    detailText: "Industrial structural steel fabrication, erection, and intumescent fireproofing solutions for commercial and heavy industrial assets.",
     checklist: [
       "Structural Steel Erection",
       "Intumescent Fire Coating",
       "Warehouse & Hangar Steel",
-      "Quality & Safety Certified",
+      "Quality & Safety Checks",
     ],
     previewImage: "/services/steel_structures.jpg",
     icon: Flame,
@@ -118,7 +119,7 @@ const SERVICES = [
   },
   {
     num: "06",
-    title: "IT & CCTV Services",
+    title: "IT Infrastructure & CCTV",
     category: "SECURITY & TECH",
     href: "/services/cctv-it-sales",
     description: "Security surveillance, networking & smart building tech",
@@ -153,13 +154,13 @@ const SERVICES = [
     title: "Building Material Supplies",
     category: "SUPPLY CHAIN",
     href: "/services/building-materials",
-    description: "Direct procurement of certified structural materials",
-    detailText: "Certified deformed steel rebar, ready-mix concrete, thermal insulation, and high-tensile structural building materials supplied directly to major projects.",
+    description: "Direct procurement of structural materials",
+    detailText: "Deformed steel rebar, ready-mix concrete, thermal insulation, and high-tensile structural building materials supplied directly to major projects.",
     checklist: [
       "Deformed Steel Rebar",
       "Ready-Mix Concrete",
       "Thermal & Acoustic Insulation",
-      "Certified Quality Materials",
+      "Building Materials",
     ],
     previewImage: "/services/steel_rebar_supply.jpg",
     icon: Package,
@@ -213,7 +214,6 @@ export function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false)
   const [isMobileServicesOpen, setIsMobileServicesOpen] = React.useState(false)
   const [searchQuery, setSearchQuery] = React.useState("")
-  const [inquirySubmitted, setInquirySubmitted] = React.useState(false)
 
   const dropdownTimerRef = React.useRef<NodeJS.Timeout | null>(null)
   const searchInputRef = React.useRef<HTMLInputElement | null>(null)
@@ -290,13 +290,23 @@ export function Navbar() {
     }, 250)
   }
 
-  const handleInquirySubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    setInquirySubmitted(true)
-    setTimeout(() => {
-      setInquirySubmitted(false)
-      setIsContactOpen(false)
-    }, 2000)
+  const handleInquirySubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const form = new FormData(event.currentTarget)
+    const field = (name: string) => String(form.get(name) ?? "").trim()
+    const location = field("projectLocation")
+    const details = field("message")
+    const body = [
+      `Name: ${field("name")}`,
+      `Company: ${field("company")}`,
+      `Business email: ${field("email")}`,
+      `Phone / WhatsApp: ${field("phone")}`,
+      `Service: ${field("service")}`,
+      ...(location ? [`Project location: ${location}`] : []),
+      ...(details ? ["", "Project details:", details] : []),
+    ].join("\r\n")
+
+    window.location.href = `mailto:${GENERAL_INQUIRY_EMAIL}?subject=Project%20enquiry&body=${encodeURIComponent(body)}`
   }
 
   const filteredServices = searchQuery.trim()
@@ -937,70 +947,74 @@ export function Navbar() {
               <div className="-mx-5 mb-6 bg-brand-soft px-5 pb-6 pt-7 sm:-mx-7 sm:px-7">
                 <p className="mb-3 text-xs font-medium text-brand">Alfa Gulf / Project inquiries</p>
                 <Dialog.Title className="pr-10 text-[28px] font-medium leading-tight tracking-tight">Let&apos;s talk about your project.</Dialog.Title>
-                <Dialog.Description className="mt-3 max-w-sm text-sm leading-6 text-slate-600">Share what you need and how we can reach you.</Dialog.Description>
+                <Dialog.Description className="mt-3 max-w-sm text-sm leading-6 text-slate-600">Share your project and contact details. The form prepares an email for you to review and send.</Dialog.Description>
               </div>
               <form onSubmit={handleInquirySubmit} className="mt-0">
-                {inquirySubmitted ? (
-                  <div role="status" className="flex min-h-80 flex-col items-center justify-center text-center">
-                    <span className="mb-4 flex size-12 items-center justify-center rounded-full bg-sky-50 text-sky-700"><Check className="size-6" /></span>
-                    <h3 className="text-xl font-semibold">Inquiry received!</h3>
-                    <p className="mt-2 text-sm leading-6 text-slate-600">Our technical representative will get back to you shortly.</p>
-                  </div>
-                ) : (
-                  <>
-                    <div className="space-y-4 [&_label]:mb-2 [&_label]:block [&_label]:text-sm [&_label]:font-medium [&_label]:text-slate-700 [&_input]:min-h-12 [&_input]:w-full [&_input]:rounded-md [&_input]:border [&_input]:border-slate-200 [&_input]:bg-slate-50/70 [&_input]:px-3.5 [&_input]:text-base [&_input]:text-slate-900 [&_input]:outline-none [&_input]:placeholder:text-slate-500 [&_input:focus]:border-sky-600 [&_input:focus]:ring-2 [&_input:focus]:ring-sky-600/15">
-                      <div className="grid gap-4 sm:grid-cols-2">
-                        <div>
-                          <label htmlFor="inquiry-name">Full name <span className="text-[#232d92]">*</span></label>
-                          <input id="inquiry-name" name="name" autoComplete="name" required type="text" placeholder="Your name" />
-                        </div>
-                        <div>
-                          <label htmlFor="inquiry-phone">Phone / WhatsApp <span className="text-[#232d92]">*</span></label>
-                          <input id="inquiry-phone" name="phone" autoComplete="tel" required type="tel" placeholder="+966 5X XXX XXXX" />
-                        </div>
-                      </div>
-                      <div>
-                        <label htmlFor="inquiry-service">Service <span className="text-[#232d92]">*</span></label>
-                        <Select.Root name="service" required>
-                          <Select.Trigger id="inquiry-service" className="flex min-h-12 w-full items-center justify-between gap-3 rounded-md border border-slate-200 bg-slate-50/70 px-3.5 py-3 text-left text-base text-slate-900 outline-none transition-colors hover:border-slate-300 focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/15 data-placeholder:text-slate-500">
-                            <Select.Value placeholder="Choose a service" className="min-w-0 flex-1 truncate" />
-                            <Select.Icon><ChevronDown className="size-4 text-brand" /></Select.Icon>
-                          </Select.Trigger>
-                          <Select.Portal>
-                            <Select.Positioner side="bottom" align="start" sideOffset={6} alignItemWithTrigger={false} className="z-[80] outline-none">
-                              <Select.Popup className="w-[var(--anchor-width)] max-w-[calc(100vw-2rem)] overflow-hidden rounded-md border border-slate-200 bg-white p-1.5 text-slate-900 shadow-xl outline-none [color-scheme:light]">
-                                <Select.List className="max-h-[min(280px,var(--available-height))] overflow-y-auto overscroll-contain" data-lenis-prevent>
-                                  {DIVISIONS_28_DATA.map((category) => (
-                                    <Select.Group key={category.id} className="pb-2">
-                                      <Select.GroupLabel className="sticky top-0 z-10 bg-white px-3 py-2.5 text-xs font-semibold text-brand">{toTitleCase(category.title)}</Select.GroupLabel>
-                                      {category.items.map((service) => (
-                                        <Select.Item key={service.href} value={service.title} className="relative flex min-h-10 cursor-pointer items-center gap-3 rounded px-3 py-2 pr-9 text-sm outline-none data-highlighted:bg-brand-soft data-highlighted:text-brand data-selected:bg-brand-soft data-selected:font-medium data-selected:text-brand">
-                                          <Select.ItemText>{service.title}</Select.ItemText>
-                                          <Select.ItemIndicator className="absolute right-3"><Check className="size-4 text-brand" /></Select.ItemIndicator>
-                                        </Select.Item>
-                                      ))}
-                                    </Select.Group>
-                                  ))}
-                                  <Select.Item value="General inquiry" className="relative flex min-h-10 cursor-pointer items-center rounded px-3 py-2 pr-9 text-sm outline-none data-highlighted:bg-brand-soft data-highlighted:text-brand data-selected:bg-brand-soft">
-                                    <Select.ItemText>General inquiry</Select.ItemText>
-                                    <Select.ItemIndicator className="absolute right-3"><Check className="size-4 text-brand" /></Select.ItemIndicator>
-                                  </Select.Item>
-                                </Select.List>
-                              </Select.Popup>
-                            </Select.Positioner>
-                          </Select.Portal>
-                        </Select.Root>
-                      </div>
-                      <div>
-                        <label htmlFor="inquiry-message">Project details <span className="font-normal text-slate-500">(optional)</span></label>
-                        <textarea id="inquiry-message" name="message" rows={2} placeholder="Project location, scope or timeline" className="w-full resize-y rounded-md border border-slate-200 bg-slate-50/70 px-3.5 py-3 text-base text-slate-900 outline-none placeholder:text-slate-500 focus:border-sky-600 focus:ring-2 focus:ring-sky-600/15" />
-                      </div>
+                <div className="space-y-4 [&_label]:mb-2 [&_label]:block [&_label]:text-sm [&_label]:font-medium [&_label]:text-slate-700 [&_input]:min-h-12 [&_input]:w-full [&_input]:rounded-md [&_input]:border [&_input]:border-slate-200 [&_input]:bg-slate-50/70 [&_input]:px-3.5 [&_input]:text-base [&_input]:text-slate-900 [&_input]:outline-none [&_input]:placeholder:text-slate-500 [&_input:focus]:border-sky-600 [&_input:focus]:ring-2 [&_input:focus]:ring-sky-600/15">
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <div>
+                      <label htmlFor="inquiry-name">Full name <span className="text-[#232d92]">*</span></label>
+                      <input id="inquiry-name" name="name" autoComplete="name" required type="text" placeholder="Your name" />
                     </div>
-                    <button type="submit" className="mt-5 flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-brand px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1b2375] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
-                      Send inquiry <Send className="size-4" aria-hidden="true" />
-                    </button>
-                  </>
-                )}
+                    <div>
+                      <label htmlFor="inquiry-phone">Phone / WhatsApp <span className="text-[#232d92]">*</span></label>
+                      <input id="inquiry-phone" name="phone" autoComplete="tel" required type="tel" placeholder="+966 5X XXX XXXX" />
+                    </div>
+                  </div>
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <div>
+                      <label htmlFor="inquiry-company">Company name <span className="text-brand">*</span></label>
+                      <input id="inquiry-company" name="company" autoComplete="organization" required type="text" placeholder="Company name" />
+                    </div>
+                    <div>
+                      <label htmlFor="inquiry-email">Business email <span className="text-brand">*</span></label>
+                      <input id="inquiry-email" name="email" autoComplete="email" required type="email" placeholder="name@company.com" />
+                    </div>
+                  </div>
+                  <div>
+                    <label htmlFor="inquiry-service">Service <span className="text-[#232d92]">*</span></label>
+                    <Select.Root name="service" required>
+                      <Select.Trigger id="inquiry-service" className="flex min-h-12 w-full items-center justify-between gap-3 rounded-md border border-slate-200 bg-slate-50/70 px-3.5 py-3 text-left text-base text-slate-900 outline-none transition-colors hover:border-slate-300 focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/15 data-placeholder:text-slate-500">
+                        <Select.Value placeholder="Choose a service" className="min-w-0 flex-1 truncate" />
+                        <Select.Icon><ChevronDown className="size-4 text-brand" /></Select.Icon>
+                      </Select.Trigger>
+                      <Select.Portal>
+                        <Select.Positioner side="bottom" align="start" sideOffset={6} alignItemWithTrigger={false} className="z-[80] outline-none">
+                          <Select.Popup className="w-[var(--anchor-width)] max-w-[calc(100vw-2rem)] overflow-hidden rounded-md border border-slate-200 bg-white p-1.5 text-slate-900 shadow-xl outline-none [color-scheme:light]">
+                            <Select.List className="max-h-[min(280px,var(--available-height))] overflow-y-auto overscroll-contain" data-lenis-prevent>
+                              {DIVISIONS_28_DATA.map((category) => (
+                                <Select.Group key={category.id} className="pb-2">
+                                  <Select.GroupLabel className="sticky top-0 z-10 bg-white px-3 py-2.5 text-xs font-semibold text-brand">{toTitleCase(category.title)}</Select.GroupLabel>
+                                  {category.items.map((service) => (
+                                    <Select.Item key={service.href} value={service.title} className="relative flex min-h-10 cursor-pointer items-center gap-3 rounded px-3 py-2 pr-9 text-sm outline-none data-highlighted:bg-brand-soft data-highlighted:text-brand data-selected:bg-brand-soft data-selected:font-medium data-selected:text-brand">
+                                      <Select.ItemText>{service.title}</Select.ItemText>
+                                      <Select.ItemIndicator className="absolute right-3"><Check className="size-4 text-brand" /></Select.ItemIndicator>
+                                    </Select.Item>
+                                  ))}
+                                </Select.Group>
+                              ))}
+                              <Select.Item value="General inquiry" className="relative flex min-h-10 cursor-pointer items-center rounded px-3 py-2 pr-9 text-sm outline-none data-highlighted:bg-brand-soft data-highlighted:text-brand data-selected:bg-brand-soft">
+                                <Select.ItemText>General inquiry</Select.ItemText>
+                                <Select.ItemIndicator className="absolute right-3"><Check className="size-4 text-brand" /></Select.ItemIndicator>
+                              </Select.Item>
+                            </Select.List>
+                          </Select.Popup>
+                        </Select.Positioner>
+                      </Select.Portal>
+                    </Select.Root>
+                  </div>
+                  <div>
+                    <label htmlFor="inquiry-location">Project location <span className="font-normal text-slate-500">(optional)</span></label>
+                    <input id="inquiry-location" name="projectLocation" type="text" placeholder="City or site name" />
+                  </div>
+                  <div>
+                    <label htmlFor="inquiry-message">Project details <span className="font-normal text-slate-500">(optional)</span></label>
+                    <textarea id="inquiry-message" name="message" rows={2} placeholder="Project scope, requirements or timeline" className="w-full resize-y rounded-md border border-slate-200 bg-slate-50/70 px-3.5 py-3 text-base text-slate-900 outline-none placeholder:text-slate-500 focus:border-sky-600 focus:ring-2 focus:ring-sky-600/15" />
+                  </div>
+                </div>
+                <button type="submit" className="mt-5 flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-brand px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1b2375] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
+                  Open email draft <Send className="size-4" aria-hidden="true" />
+                </button>
               </form>
 
             </div>

@@ -65,12 +65,12 @@ export function ITDataCenterView({ data }: { data: ITDataCenterData }) {
                 {data.description}
               </p>
 
-              {/* Data Center Certification Badges */}
+              {/* Data Center Capabilities */}
               <div className="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="flex items-center gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-brand shrink-0" />
                   <span className="text-xs sm:text-sm text-zinc-700 font-medium">
-                    TIA-942 Tier III Architecture Ready
+                    Data Center Infrastructure
                   </span>
                 </div>
                 <div className="flex items-center gap-2.5">
@@ -137,7 +137,7 @@ export function ITDataCenterView({ data }: { data: ITDataCenterData }) {
             <div className="p-6 rounded-2xl bg-white border border-zinc-200/80 space-y-3 shadow-xs">
               <span className="text-xs font-mono font-bold text-brand">PHASE 04</span>
               <h3 className="text-base font-semibold text-zinc-950">Testing & Commissioning</h3>
-              <p className="text-xs text-zinc-600 leading-relaxed">Fluke cable certification, thermal imaging, gas dump testing, and Tier handover.</p>
+              <p className="text-xs text-zinc-600 leading-relaxed">Cable testing, thermal imaging, gas dump testing, and system handover.</p>
             </div>
           </div>
         </div>
@@ -228,7 +228,7 @@ export function ITDataCenterView({ data }: { data: ITDataCenterData }) {
               </div>
               <h3 className="text-xl font-semibold text-zinc-900">Power Redundancy & Dual A/B Bus</h3>
               <p className="text-sm text-zinc-600 leading-relaxed font-normal">
-                Dual feed utility connections backed by N+1 online double-conversion UPS clusters and automatic generator ATS failover panels guaranteeing zero downtime.
+                Dual feed utility connections backed by N+1 online double-conversion UPS clusters and automatic generator transfer panels for backup power.
               </p>
             </div>
 

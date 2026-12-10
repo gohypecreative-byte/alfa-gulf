@@ -50,45 +50,6 @@ export function HoverFooter() {
     },
   ];
 
-  // Social media links:
-  // Facebook, Instagram, Twitter
-  const socialLinks = [
-    {
-      icon: (
-        <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
-          <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
-        </svg>
-      ),
-      label: "Facebook",
-      href: "#",
-    },
-    {
-      icon: (
-        <svg
-          className="w-5 h-5 stroke-current fill-none stroke-2"
-          viewBox="0 0 24 24"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-          <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-        </svg>
-      ),
-      label: "Instagram",
-      href: "#",
-    },
-    {
-      icon: (
-        <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
-          <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" />
-        </svg>
-      ),
-      label: "Twitter",
-      href: "#",
-    },
-  ];
-
   return (
     <footer className="w-full bg-white relative h-fit overflow-hidden text-slate-800 section-space">
       <div className="site-container z-40 relative">
@@ -163,19 +124,18 @@ export function HoverFooter() {
 
         {/* Social links and copyright above the decorative wordmark */}
         <div className="flex flex-col md:flex-row justify-between items-center text-sm space-y-4 md:space-y-0 mt-8 relative z-30">
-          {/* Social icons */}
-          <div className="flex space-x-6 text-slate-500">
-            {socialLinks.map(({ icon, label, href }) => (
-              <a
-                key={label}
-                href={href}
-                aria-label={label}
-                className="hover:text-brand transition-colors text-slate-500"
-              >
-                {icon}
-              </a>
-            ))}
-          </div>
+          <nav aria-label="Company social profiles" className="flex items-center">
+            <a
+              href="https://www.linkedin.com/company/alfa-gulf-technologies-and-construction/"
+              aria-label="ALFA GULF on LinkedIn"
+              className="inline-flex min-h-11 items-center gap-2 rounded-md px-2 font-medium text-slate-600 transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            >
+              <svg aria-hidden="true" className="size-5 fill-current" viewBox="0 0 24 24">
+                <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52C22 2.68 21.31 2 20.45 2zM7.93 19.05H4.97V9.5h2.96v9.55zM6.45 8.2a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44zm12.6 10.85h-2.96V14.4c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.79 1.21-1.79 2.46v4.73H9.8V9.5h2.84v1.3h.04a3.1 3.1 0 0 1 2.8-1.54c3 0 3.57 1.98 3.57 4.54v5.25z" />
+              </svg>
+              LinkedIn
+            </a>
+          </nav>
 
           {/* Copyright */}
           <p className="text-center md:text-left text-slate-500 text-sm">
