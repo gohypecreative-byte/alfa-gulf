@@ -1,6 +1,6 @@
 # Alfa Gulf Technologies & Construction Company
 
-> Alfa Gulf is a construction, IT solutions and general trading company based in Al Khobar, Saudi Arabia, serving projects across the Kingdom in support of Saudi Vision 2030. It runs three divisions offering 30 services, holds ISO 9001, ISO 14001 and ISO 45001 certification, and builds to the Saudi Building Code (SBC).
+> Alfa Gulf is a construction, IT solutions and general trading company based in Al Khobar, Saudi Arabia, serving projects across the Kingdom in support of Saudi Vision 2030. Services include IT infrastructure, CCTV, construction, MEP, Fire Fighting, maintenance and Annual Maintenance Contracts, and B2B trading and supply.
 
 Sectors served: commercial, residential, healthcare and hospitals, public buildings, hospitality, and heavy industrial (manufacturing, logistics, energy, petrochemical).
 
@@ -16,7 +16,7 @@ Contact: info@alfa-gulf.com (general), Sales@alfa-gulf.com (construction), Sales
 
 - [Commercial Projects](https://alfa-gulf.com/services/commercial-projects): Turnkey engineering, procurement and construction for office towers, commercial complexes and logistics hubs
 - [IT & CCTV Services](https://alfa-gulf.com/services/cctv-it-sales): AI IP CCTV, biometric access control, fiber cabling and data centre infrastructure
-- [Building Material Supplies](https://alfa-gulf.com/services/building-materials): ASTM and SASO certified steel rebar, ready mix concrete, insulation and civil consumables
+- [Building Material Supplies](https://alfa-gulf.com/services/building-materials): Steel rebar, ready mix concrete, insulation and civil consumables
 - [MEP Services](https://alfa-gulf.com/services/mep-services): Mechanical, electrical, plumbing and low current engineering
 - [HVAC Systems](https://alfa-gulf.com/services/hvac-division)
 - [Fit-Out Works](https://alfa-gulf.com/services/fitout-works): Corporate interior fit out, acoustic partitions, millwork and retail finishing
@@ -39,7 +39,7 @@ Contact: info@alfa-gulf.com (general), Sales@alfa-gulf.com (construction), Sales
 
 ## IT Solutions
 
-- [Data Centre Build](https://alfa-gulf.com/services/it-solutions/data-centre): Tier III data centre buildout, raised flooring and precision cooling
+- [Data Centre Build](https://alfa-gulf.com/services/it-solutions/data-centre): Data centre buildout, raised flooring and precision cooling
 - [Structured Cabling](https://alfa-gulf.com/services/it-solutions/structured-cabling)
 - [Networking](https://alfa-gulf.com/services/it-solutions/networking)
 - [CCTV](https://alfa-gulf.com/services/it-solutions/cctv)

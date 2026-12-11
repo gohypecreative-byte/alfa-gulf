@@ -186,7 +186,7 @@ export function ITSecurityView({ data, hero }: { data: ITSecurityData; hero?: Re
           <div className="space-y-6">
 
             <h2 className="text-2xl sm:text-4xl font-normal tracking-tight text-zinc-950">
-              Government Mandates & Inspection Standards
+              Security system planning
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-4">
               <div className="p-6 rounded-2xl bg-sky-50/50 border border-sky-100 space-y-3">
@@ -198,9 +198,9 @@ export function ITSecurityView({ data, hero }: { data: ITSecurityData; hero?: Re
               </div>
               <div className="p-6 rounded-2xl bg-sky-50/50 border border-sky-100 space-y-3">
                 <ShieldCheck className="w-6 h-6 text-brand" />
-                <h4 className="font-semibold text-zinc-900 text-base">Civil Defense Clearances</h4>
+                <h4 className="font-semibold text-zinc-900 text-base">Project documentation</h4>
                 <p className="text-xs text-zinc-600 leading-relaxed">
-                  Official Balady and Civil Defense (Salama) inspection sign-offs and municipal license support.
+                  Documentation and handover requirements reviewed for each project.
                 </p>
               </div>
               <div className="p-6 rounded-2xl bg-sky-50/50 border border-sky-100 space-y-3">
@@ -272,7 +272,7 @@ export function ITSecurityView({ data, hero }: { data: ITSecurityData; hero?: Re
                 Consult with our security engineers in Al Khobar.
               </h2>
               <p className="text-sm sm:text-base text-zinc-600 font-normal leading-relaxed">
-                Connect directly with Alfa Gulf security specialists for Ministry of Interior compliance audits, BOQ estimates, and camera layout designs.
+                Connect directly with Alfa Gulf security specialists for project requirements, BOQ estimates, and camera layout designs.
               </p>
             </div>
 

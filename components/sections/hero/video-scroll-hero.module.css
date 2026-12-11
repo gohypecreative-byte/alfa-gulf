@@ -3,7 +3,7 @@
   z-index: -10;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(to top, rgb(2 6 23 / 78%) 0%, rgb(2 6 23 / 66%) 26%, transparent 64%);
+  background: linear-gradient(to top, rgb(2 6 23 / 85%) 0%, rgb(2 6 23 / 72%) 65%, rgb(2 6 23 / 45%) 100%);
 }
 
 @media (min-width: 48rem) {
@@ -12,7 +12,7 @@
       ellipse max(48rem, 55vw) 65% at 14% 100%,
       rgb(2 6 23 / 82%) 0%,
       rgb(2 6 23 / 67%) 47%,
-      transparent 100%
+      rgb(2 6 23 / 55%) 100%
     );
   }
 }

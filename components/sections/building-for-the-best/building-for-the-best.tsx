@@ -71,7 +71,7 @@ export const BuildingForTheBest: React.FC<BuildingForTheBestProps> = ({ classNam
     <section
       ref={sectionRef}
       className={cn(
-        "relative w-full bg-[#e4e8f8] text-slate-900 section-space px-6 sm:px-10 lg:px-16 overflow-hidden select-none  border-sky-200/60 min-h-0 flex flex-col justify-center",
+        "relative w-full bg-[#e4e8f8] text-slate-900 section-space px-6 sm:px-10 lg:px-16 overflow-hidden select-none border-sky-200/60 min-h-[560px] sm:min-h-[620px] lg:min-h-[700px] flex flex-col justify-center",
         className
       )}
       style={{ background: "linear-gradient(135deg, #f1f3fc 0%, #e4e8f8 45%, #cdd4f1 100%)" }}
@@ -80,11 +80,11 @@ export const BuildingForTheBest: React.FC<BuildingForTheBestProps> = ({ classNam
         <div className="grid grid-cols-1 lg:grid-cols-12 items-start">
           {/* ── LEFT COLUMN: Heading, Editorial Copy & Interactive Links ──── */}
           <div className="lg:col-span-5 xl:col-span-4 z-10">
-            <h2 className="text-4xl sm:text-5xl lg:text-[54px] xl:text-[62px] font-normal leading-[1.08] text-slate-900 tracking-tight">
+            <h2 className="text-4xl sm:text-5xl lg:text-[60px] xl:text-[68px] font-normal leading-[1.08] text-slate-900 tracking-tight">
               Building for<br />the best.
             </h2>
 
-            <p className="mt-7 sm:mt-9 text-[15px] sm:text-base xl:text-[16.5px] leading-relaxed text-slate-600 font-normal max-w-[390px]">
+            <p className="mt-7 sm:mt-9 text-base xl:text-lg leading-relaxed text-slate-600 font-normal max-w-[390px]">
               To explore and go after new ways to build, we&apos;ve gathered the people, innovations, and partnerships that can anticipate and overcome new challenges.
             </p>
 
@@ -101,7 +101,7 @@ export const BuildingForTheBest: React.FC<BuildingForTheBestProps> = ({ classNam
                     <div className="flex items-center justify-between">
                       <span
                         className={cn(
-                          "text-[17px] sm:text-[18.5px] font-normal tracking-tight transition-colors duration-150",
+                          "text-lg sm:text-xl font-normal tracking-tight transition-colors duration-150",
                           isOpen ? "text-brand font-medium" : "text-slate-900 group-hover:text-brand"
                         )}
                       >
@@ -127,7 +127,7 @@ export const BuildingForTheBest: React.FC<BuildingForTheBestProps> = ({ classNam
                       )}
                     >
                       <div className="overflow-hidden">
-                        <p className="text-sm leading-relaxed text-slate-600 pb-1">
+                        <p className="text-base leading-relaxed text-slate-600 pb-1">
                           {item.content}
                         </p>
                       </div>

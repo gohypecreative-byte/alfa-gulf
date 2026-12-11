@@ -211,6 +211,18 @@ export function Navbar() {
   )
   const [isSearchOpen, setIsSearchOpen] = React.useState(false)
   const [isContactOpen, setIsContactOpen] = React.useState(false)
+  const [emailDraftOpened, setEmailDraftOpened] = React.useState(false)
+  React.useEffect(() => {
+    const openEnquiry = () => {
+      if (window.location.hash === "#enquiry") {
+        setIsContactOpen(true)
+        window.history.replaceState(null, "", window.location.pathname + window.location.search)
+      }
+    }
+    openEnquiry()
+    window.addEventListener("hashchange", openEnquiry)
+    return () => window.removeEventListener("hashchange", openEnquiry)
+  }, [])
   const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false)
   const [isMobileServicesOpen, setIsMobileServicesOpen] = React.useState(false)
   const [searchQuery, setSearchQuery] = React.useState("")
@@ -307,6 +319,7 @@ export function Navbar() {
     ].join("\r\n")
 
     window.location.href = `mailto:${GENERAL_INQUIRY_EMAIL}?subject=Project%20enquiry&body=${encodeURIComponent(body)}`
+    setEmailDraftOpened(true)
   }
 
   const filteredServices = searchQuery.trim()
@@ -353,9 +366,9 @@ export function Navbar() {
             </div>
 
             {/* Desktop Navigation Links & Actions */}
-            <div className="hidden lg:flex items-center space-x-9 xl:space-x-11">
+            <div className="hidden lg:flex items-center gap-5 xl:gap-8">
               {/* Navigation Items */}
-              <nav className="flex items-center space-x-7 xl:space-x-9" aria-label="Main Navigation">
+              <nav className="flex items-center gap-5 whitespace-nowrap xl:gap-7" aria-label="Main Navigation">
                 <Link
                   href="/"
                   aria-current={isActivePage("/") ? "page" : undefined}
@@ -423,16 +436,33 @@ export function Navbar() {
                     <span
                       className={`absolute -bottom-2 left-0 h-[2px] transition-all duration-200 ${
                         isTransparent
-                          ? isServicesOpen || isActivePage("/services")
+                          ? isServicesOpen || (isActivePage("/services") && !isActivePage("/services/it-solutions/managed-services"))
                             ? "bg-sky-400 w-full"
                             : "bg-white w-0 group-hover:w-full"
-                          : isServicesOpen || isActivePage("/services")
+                          : isServicesOpen || (isActivePage("/services") && !isActivePage("/services/it-solutions/managed-services"))
                           ? "bg-brand w-full"
                           : "bg-brand w-0 group-hover:w-full"
                       }`}
                     />
                   </button>
                 </div>
+
+                <Link
+                  href="/services/it-solutions/managed-services"
+                  aria-current={isActivePage("/services/it-solutions/managed-services") ? "page" : undefined}
+                  className={`text-[13px] font-bold tracking-[0.08em] uppercase transition-colors py-2 relative group ${
+                    isTransparent
+                      ? "text-white/90 hover:text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]"
+                      : "text-slate-800 hover:text-brand"
+                  }`}
+                >
+                  Maintenance &amp; AMCs
+                  <span
+                    className={`absolute bottom-0 left-0 ${isActivePage("/services/it-solutions/managed-services") ? "w-full" : "w-0"} h-[2px] transition-all duration-200 group-hover:w-full ${
+                      isTransparent ? "bg-white" : "bg-brand"
+                    }`}
+                  />
+                </Link>
 
                 <Link
                   href="/news"
@@ -500,7 +530,7 @@ export function Navbar() {
                     <span className="w-1 h-1 rounded-[0.5px] bg-current" />
                     <span className="w-1 h-1 rounded-[0.5px] bg-current" />
                   </span>
-                  <span>GET IN TOUCH</span>
+                  <span>Request a Quotation</span>
                 </button>
               </div>
             </div>
@@ -779,6 +809,14 @@ export function Navbar() {
               </div>
 
               <Link
+                href="/services/it-solutions/managed-services"
+                onClick={() => setIsMobileMenuOpen(false)}
+                aria-current={isActivePage("/services/it-solutions/managed-services") ? "page" : undefined}
+                className="px-3 py-2.5 text-sm font-bold tracking-wider uppercase text-slate-800 hover:text-brand hover:bg-slate-50 rounded-md transition-colors"
+              >
+                Maintenance &amp; AMCs
+              </Link>
+              <Link
                 href="/news"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="px-3 py-2.5 text-sm font-bold tracking-wider uppercase text-slate-800 hover:text-brand hover:bg-slate-50 rounded-md transition-colors"
@@ -805,7 +843,7 @@ export function Navbar() {
                   <span className="w-1 h-1 rounded-[0.5px] bg-current" />
                   <span className="w-1 h-1 rounded-[0.5px] bg-current" />
                 </span>
-                <span>GET IN TOUCH</span>
+                <span>Request a Quotation</span>
               </button>
             </div>
           </div>
@@ -1016,6 +1054,7 @@ export function Navbar() {
                   Open email draft <Send className="size-4" aria-hidden="true" />
                 </button>
               </form>
+              {emailDraftOpened && <p role="status" className="mt-4 text-sm leading-6 text-slate-600">Please send the draft from your email app to complete your enquiry. This website has not sent it. If no draft opened, email <a className="text-brand underline" href={`mailto:${GENERAL_INQUIRY_EMAIL}`}>{GENERAL_INQUIRY_EMAIL}</a>.</p>}
 
             </div>
           </Dialog.Popup>

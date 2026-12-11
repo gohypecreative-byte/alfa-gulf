@@ -20,7 +20,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Alfa Gulf | Technologies & Construction Company",
-  description: "Alfa Gulf Technologies & Construction Company - Transforming ideas into iconic structures with innovation, precision, and reliability in Saudi Arabia.",
+  description: "ALFA GULF provides IT infrastructure, CCTV, construction, MEP, Fire Fighting, maintenance, Annual Maintenance Contracts and B2B supply across Saudi Arabia.",
   verification: {
     google: "Dag1PtYFBHqfGxuvMV7AdPGCeNvhEnS4UOcm05AQp6Y",
   },

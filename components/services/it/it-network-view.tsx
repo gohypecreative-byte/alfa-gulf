@@ -229,7 +229,7 @@ export function ITNetworkView({ data }: { data: ITNetworkData }) {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                 <div className="flex items-center gap-2.5">
                   <ShieldAlert className="w-4 h-4 text-brand shrink-0" />
-                  <span className="text-xs sm:text-sm text-zinc-700 font-medium">NCA ECC Compliance Validated</span>
+                  <span className="text-xs sm:text-sm text-zinc-700 font-medium">Network security planning</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <ShieldAlert className="w-4 h-4 text-brand shrink-0" />

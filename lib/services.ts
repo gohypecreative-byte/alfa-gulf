@@ -60,7 +60,7 @@ export const SERVICE_DIVISIONS: ServiceCategory[] = [
       { num: "16", title: "Access Control & Time Attendance", concept: "Access, Controlled.", href: "/services/it-solutions/access-control", icon: KeyRound, image: "/services/directory/access-control.webp" },
       { num: "17", title: "Servers & Storage", concept: "Where Your Data Lives", href: "/services/it-solutions/servers-storage", icon: Database, image: "/services/cctv/cloud_server_infrastructure.jpg" },
       { num: "18", title: "Meeting Room / AV Solutions", concept: "Connects Everyone", href: "/services/it-solutions/meeting-rooms", icon: Tv, image: "/services/directory/meeting-rooms.jpg" },
-      { num: "19", title: "UPS & Power Backup Solutions", concept: "Power Without Interruption", href: "/services/it-solutions/ups", icon: Zap, image: "/services/directory/ups.webp" },
+      { num: "19", title: "UPS & Power Backup Solutions", concept: "Power Backup Planning", href: "/services/it-solutions/ups", icon: Zap, image: "/services/directory/ups.webp" },
       { num: "21", title: "IT Hardware & Tech Supply", concept: "Powers Your Business", href: "/services/it-solutions/hardware-supply", icon: Laptop, image: "/services/directory/hardware-supply.webp" },
       { num: "22", title: "Network Security & Cyber", concept: "Secure Every Connection", href: "/services/it-solutions/cybersecurity", icon: ShieldAlert, image: "/services/directory/cybersecurity.jpg" },
       { num: "23", title: "IP Telephony & Unified Comm.", concept: "Connected Organization", href: "/services/it-solutions/ip-telephony", icon: PhoneCall, image: "/services/directory/ip-telephony.jpg" },

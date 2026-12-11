@@ -19,21 +19,20 @@ export function HoverFooter() {
     {
       title: "Sectors",
       links: [
-        { label: "Commercial Megastructures", href: "#sectors" },
-        { label: "Heavy Industrial & Petrochemical", href: "#sectors" },
-        { label: "Sustainable Residential Communities", href: "#sectors" },
-        { label: "Infrastructure & Civil Engineering", href: "#sectors" },
-        { label: "Turnkey MEP & Fireproofing", href: "#sectors" },
+        { label: "Commercial Megastructures", href: "/#sectors" },
+        { label: "Heavy Industrial & Petrochemical", href: "/#sectors" },
+        { label: "Sustainable Residential Communities", href: "/#sectors" },
+        { label: "Infrastructure & Civil Engineering", href: "/#sectors" },
+        { label: "Turnkey MEP & Fireproofing", href: "/#sectors" },
       ],
     },
     {
       title: "Company",
       links: [
         { label: "About Alfa Gulf", href: "/about-us" },
-        { label: "Featured Projects", href: "#projects" },
+        { label: "Featured Projects", href: "/#projects" },
         { label: "Saudi Vision 2030", href: "/#vision2030" },
-        { label: "Safety & Culture Charter", href: "#safety" },
-        { label: "Careers", href: "#careers" },
+        { label: "Maintenance & AMCs", href: "/services/it-solutions/managed-services" },
       ],
     },
   ];
@@ -134,6 +133,16 @@ export function HoverFooter() {
                 <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52C22 2.68 21.31 2 20.45 2zM7.93 19.05H4.97V9.5h2.96v9.55zM6.45 8.2a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44zm12.6 10.85h-2.96V14.4c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.79 1.21-1.79 2.46v4.73H9.8V9.5h2.84v1.3h.04a3.1 3.1 0 0 1 2.8-1.54c3 0 3.57 1.98 3.57 4.54v5.25z" />
               </svg>
               LinkedIn
+            </a>
+            <a
+              href="https://www.instagram.com/alfa.gulf/"
+              aria-label="ALFA GULF on Instagram"
+              className="inline-flex min-h-11 items-center gap-2 rounded-md px-2 font-medium text-slate-600 transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            >
+              <svg aria-hidden="true" className="size-5 fill-current" viewBox="0 0 24 24">
+                <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10m0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" />
+              </svg>
+              Instagram
             </a>
           </nav>
 

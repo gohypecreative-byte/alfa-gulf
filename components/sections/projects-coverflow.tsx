@@ -220,7 +220,7 @@ export function ProjectsCoverflowSection() {
   }, [activeIdx]);
 
   return (
-    <section className="section-space relative w-full bg-white text-zinc-900 overflow-hidden  border-zinc-100/70">
+    <section id="projects" className="scroll-mt-24 section-space relative w-full bg-white text-zinc-900 overflow-hidden  border-zinc-100/70">
       <div className="site-container mb-2">
 
         <div className="max-w-3xl">

@@ -95,7 +95,7 @@ export function SubServiceDetailView({ data, showShowcase = true }: SubServiceVi
                 <div className="flex items-center gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-brand shrink-0" />
                   <span className="text-xs sm:text-sm text-zinc-700 font-medium">
-                    Civil Defense & Municipal Licensed
+                    Project coordination & handover
                   </span>
                 </div>
                 <div className="flex items-center gap-2.5">

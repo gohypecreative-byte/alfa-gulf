@@ -239,7 +239,7 @@ export function ITWorkplaceView({ data }: { data: ITWorkplaceData }) {
           <div className="space-y-6">
 
             <h2 className="text-2xl sm:text-4xl font-normal tracking-tight text-zinc-950">
-              Authorized Tier-1 Vendor Ecosystem
+              IT Equipment Supply
             </h2>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 pt-4">
               <div className="p-4 rounded-xl bg-white border border-zinc-200/80 text-center font-bold text-zinc-800 text-sm shadow-xs flex items-center justify-center min-h-[60px]">

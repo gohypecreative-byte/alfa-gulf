@@ -222,7 +222,7 @@ export const ImageTextReveal: React.FC<ImageTextRevealProps> = ({
         </a>
         <span className="w-[1px] h-4 sm:h-5 bg-zinc-300"></span>
         <a
-          href="#careers"
+          href="mailto:info@alfa-gulf.com?subject=Careers%20enquiry"
           className="text-xs sm:text-sm font-bold tracking-wider text-zinc-900 hover:text-sky-600 transition-colors uppercase cursor-pointer"
         >
           CAREERS AT ALFA GULF

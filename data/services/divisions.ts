@@ -78,7 +78,7 @@ export const SERVICES_DATA: Record<string, ServiceDetailData> = {
       {
         num: "06",
         title: "Turnkey Commissioning & Handover",
-        desc: "Complete civil defense certification, municipality occupancy permits, and comprehensive as-built MEP documentation.",
+        desc: "Handover coordination and comprehensive as-built MEP documentation.",
       },
     ],
     complianceEyebrow: "03 // Quality & Regulatory Mandate",

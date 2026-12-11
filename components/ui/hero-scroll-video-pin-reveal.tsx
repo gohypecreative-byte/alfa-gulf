@@ -527,6 +527,7 @@ export const HeroScrollVideoReveal: React.FC<HeroScrollVideoRevealProps> = ({
 
       {/* ── Section 2: "Our Sectors" Simple Clean Layout ──────────────────── */}
       <section
+        id="sectors"
         ref={sectorsSectionRef}
         className="w-full section-space px-6 sm:px-10 lg:px-16 bg-white"
         style={{ backgroundColor: "#ffffff" }}
