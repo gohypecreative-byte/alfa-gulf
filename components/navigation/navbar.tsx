@@ -436,33 +436,16 @@ export function Navbar() {
                     <span
                       className={`absolute -bottom-2 left-0 h-[2px] transition-all duration-200 ${
                         isTransparent
-                          ? isServicesOpen || (isActivePage("/services") && !isActivePage("/services/it-solutions/managed-services"))
+                          ? isServicesOpen || isActivePage("/services")
                             ? "bg-sky-400 w-full"
                             : "bg-white w-0 group-hover:w-full"
-                          : isServicesOpen || (isActivePage("/services") && !isActivePage("/services/it-solutions/managed-services"))
+                          : isServicesOpen || isActivePage("/services")
                           ? "bg-brand w-full"
                           : "bg-brand w-0 group-hover:w-full"
                       }`}
                     />
                   </button>
                 </div>
-
-                <Link
-                  href="/services/it-solutions/managed-services"
-                  aria-current={isActivePage("/services/it-solutions/managed-services") ? "page" : undefined}
-                  className={`text-[13px] font-bold tracking-[0.08em] uppercase transition-colors py-2 relative group ${
-                    isTransparent
-                      ? "text-white/90 hover:text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]"
-                      : "text-slate-800 hover:text-brand"
-                  }`}
-                >
-                  Maintenance &amp; AMCs
-                  <span
-                    className={`absolute bottom-0 left-0 ${isActivePage("/services/it-solutions/managed-services") ? "w-full" : "w-0"} h-[2px] transition-all duration-200 group-hover:w-full ${
-                      isTransparent ? "bg-white" : "bg-brand"
-                    }`}
-                  />
-                </Link>
 
                 <Link
                   href="/news"
@@ -808,14 +791,6 @@ export function Navbar() {
                 )}
               </div>
 
-              <Link
-                href="/services/it-solutions/managed-services"
-                onClick={() => setIsMobileMenuOpen(false)}
-                aria-current={isActivePage("/services/it-solutions/managed-services") ? "page" : undefined}
-                className="px-3 py-2.5 text-sm font-bold tracking-wider uppercase text-slate-800 hover:text-brand hover:bg-slate-50 rounded-md transition-colors"
-              >
-                Maintenance &amp; AMCs
-              </Link>
               <Link
                 href="/news"
                 onClick={() => setIsMobileMenuOpen(false)}

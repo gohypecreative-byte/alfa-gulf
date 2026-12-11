@@ -7,11 +7,11 @@ export function VideoScrollHero() {
     >
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-20 bg-[url('/alfa-hero-poster.webp')] bg-cover bg-center"
+        className="absolute inset-0 -z-20 bg-[url('/home-hero-poster.webp')] bg-cover bg-center"
       >
         <video
-          src="/ALF-cleaned.mp4"
-          poster="/alfa-hero-poster.webp"
+          src="/home-hero.mp4"
+          poster="/home-hero-poster.webp"
           autoPlay
           muted
           loop
