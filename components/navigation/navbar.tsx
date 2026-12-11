@@ -977,15 +977,15 @@ export function Navbar() {
       <Dialog.Root open={isContactOpen} onOpenChange={setIsContactOpen}>
         <Dialog.Portal>
           <Dialog.Backdrop className="fixed inset-0 z-[60] bg-slate-950/50 backdrop-blur-[2px]" />
-          <Dialog.Popup className="fixed left-1/2 top-1/2 z-[61] max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-[520px] -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-contain rounded-md bg-white text-slate-900 shadow-2xl outline-none [color-scheme:light]" data-lenis-prevent>
-            <Dialog.Close aria-label="Close contact dialog" className="absolute right-3 top-3 z-10 flex size-10 items-center justify-center rounded-md bg-white/70 text-brand transition-colors hover:bg-slate-100 hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
+          <Dialog.Popup className="fixed left-1/2 top-1/2 z-[61] max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-[680px] -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-contain rounded-xl bg-white text-slate-900 shadow-2xl outline-none [color-scheme:light]" data-lenis-prevent>
+            <Dialog.Close aria-label="Close contact dialog" className="absolute right-3 top-3 z-10 flex size-11 items-center justify-center rounded-full bg-white text-slate-500 transition-colors hover:bg-slate-100 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:right-5 sm:top-5">
               <X className="size-5" />
             </Dialog.Close>
-            <div className="px-5 pb-5 sm:px-7 sm:pb-6">
-              <div className="-mx-5 mb-6 bg-brand-soft px-5 pb-6 pt-7 sm:-mx-7 sm:px-7">
-                <p className="mb-3 text-xs font-medium text-brand">Alfa Gulf / Project inquiries</p>
-                <Dialog.Title className="pr-10 text-[28px] font-medium leading-tight tracking-tight">Let&apos;s talk about your project.</Dialog.Title>
-                <Dialog.Description className="mt-3 max-w-sm text-sm leading-6 text-slate-600">Share your project and contact details. The form prepares an email for you to review and send.</Dialog.Description>
+            <div className="px-5 pb-6 sm:px-9 sm:pb-8">
+              <div className="mb-6 border-b border-slate-200 pb-6 pt-7 sm:pt-8">
+                <p className="mb-3 text-sm font-semibold text-brand">ALFA GULF</p>
+                <Dialog.Title className="pr-10 text-[28px] font-medium leading-tight tracking-tight sm:text-[34px]">Request a quotation</Dialog.Title>
+                <Dialog.Description className="mt-3 max-w-lg text-sm leading-6 text-slate-600">Tell us what you need. We&apos;ll prepare an email draft for you to review and send to our team.</Dialog.Description>
               </div>
               <form onSubmit={handleInquirySubmit} className="mt-0">
                 <div className="space-y-4 [&_label]:mb-2 [&_label]:block [&_label]:text-sm [&_label]:font-medium [&_label]:text-slate-700 [&_input]:min-h-12 [&_input]:w-full [&_input]:rounded-md [&_input]:border [&_input]:border-slate-200 [&_input]:bg-slate-50/70 [&_input]:px-3.5 [&_input]:text-base [&_input]:text-slate-900 [&_input]:outline-none [&_input]:placeholder:text-slate-500 [&_input:focus]:border-sky-600 [&_input:focus]:ring-2 [&_input:focus]:ring-sky-600/15">
@@ -1009,7 +1009,8 @@ export function Navbar() {
                       <input id="inquiry-email" name="email" autoComplete="email" required type="email" placeholder="name@company.com" />
                     </div>
                   </div>
-                  <div>
+                  <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="min-w-0">
                     <label htmlFor="inquiry-service">Service <span className="text-[#232d92]">*</span></label>
                     <Select.Root name="service" required>
                       <Select.Trigger id="inquiry-service" className="flex min-h-12 w-full items-center justify-between gap-3 rounded-md border border-slate-200 bg-slate-50/70 px-3.5 py-3 text-left text-base text-slate-900 outline-none transition-colors hover:border-slate-300 focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/15 data-placeholder:text-slate-500">
@@ -1045,14 +1046,18 @@ export function Navbar() {
                     <label htmlFor="inquiry-location">Project location <span className="font-normal text-slate-500">(optional)</span></label>
                     <input id="inquiry-location" name="projectLocation" type="text" placeholder="City or site name" />
                   </div>
+                  </div>
                   <div>
                     <label htmlFor="inquiry-message">Project details <span className="font-normal text-slate-500">(optional)</span></label>
                     <textarea id="inquiry-message" name="message" rows={2} placeholder="Project scope, requirements or timeline" className="w-full resize-y rounded-md border border-slate-200 bg-slate-50/70 px-3.5 py-3 text-base text-slate-900 outline-none placeholder:text-slate-500 focus:border-sky-600 focus:ring-2 focus:ring-sky-600/15" />
                   </div>
                 </div>
-                <button type="submit" className="mt-5 flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-brand px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1b2375] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
-                  Open email draft <Send className="size-4" aria-hidden="true" />
-                </button>
+                <div className="mt-6 flex flex-col-reverse gap-4 border-t border-slate-200 pt-5 sm:flex-row sm:items-center sm:justify-between">
+                  <p className="text-center text-xs leading-5 text-slate-500 sm:text-left">Prefer to email directly?<br /><a href={`mailto:${GENERAL_INQUIRY_EMAIL}`} className="break-all text-sm font-medium text-brand underline-offset-4 hover:underline">{GENERAL_INQUIRY_EMAIL}</a></p>
+                  <button type="submit" className="flex min-h-12 w-full items-center justify-center gap-3 rounded-md bg-brand px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1b2375] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:w-auto">
+                    Open email draft <Send className="size-4" aria-hidden="true" />
+                  </button>
+                </div>
               </form>
               {emailDraftOpened && <p role="status" className="mt-4 text-sm leading-6 text-slate-600">Please send the draft from your email app to complete your enquiry. This website has not sent it. If no draft opened, email <a className="text-brand underline" href={`mailto:${GENERAL_INQUIRY_EMAIL}`}>{GENERAL_INQUIRY_EMAIL}</a>.</p>}
 
