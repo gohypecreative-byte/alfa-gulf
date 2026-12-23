@@ -843,10 +843,136 @@ export function ArticleEditor({
                 </div>
               </div>
             </section>
+            {/* SEO & Search Appearance (full width in main column to prevent sidebar dead space) */}
+            <section id="seo-panel" className={card}>
+              <div className="flex items-center justify-between border-b border-slate-100 p-5">
+                <div>
+                  <h2 className="flex items-center gap-2 font-semibold"><Sparkles className="size-4 text-brand" />SEO &amp; search preview</h2>
+                  <p className="mt-0.5 text-xs text-slate-500">Added from Section 08 of the brief — suggestions are advisory and never block saving.</p>
+                </div>
+                <span className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${scoreColor}`}>{seoReport.score}/100</span>
+              </div>
+              <div className="grid gap-6 p-5 lg:grid-cols-2">
+                <div className="space-y-4">
+                  <label className="block text-xs font-medium text-slate-700">
+                    Primary keyword
+                    <input name="primaryKeyword" maxLength={100} value={primaryKeyword} onChange={e => setPrimaryKeyword(e.target.value)} className={input} placeholder="e.g. MEP coordination Saudi Arabia" />
+                  </label>
+                  <div>
+                    <label htmlFor="sec-kw-input" className="text-xs font-medium text-slate-700">Secondary keywords</label>
+                    <div className="mt-1.5 flex flex-wrap gap-1">
+                      {secondaryKeywords.map(kw => (
+                        <span key={kw} className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] text-slate-700">
+                          {kw}
+                          <button type="button" aria-label={`Remove keyword ${kw}`} onClick={() => setSecondaryKeywords(prev => prev.filter(v => v !== kw))}><X className="size-3" /></button>
+                        </span>
+                      ))}
+                    </div>
+                    <div className="flex items-end gap-2">
+                      <input id="sec-kw-input" value={secKwInput} onChange={e => setSecKwInput(e.target.value)} onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); addSecondaryKeywords() } }} placeholder="Comma-separated" className={input} />
+                      <button type="button" onClick={addSecondaryKeywords} className={button}>Add</button>
+                    </div>
+                  </div>
+
+                  <label className="block text-xs font-medium text-slate-700">
+                    SEO title <span className="float-right font-normal text-slate-400">{(seoTitle || title).length} chars (guide: 50–60)</span>
+                    <input name="seoTitle" maxLength={120} value={seoTitle} onChange={e => setSeoTitle(e.target.value)} className={input} placeholder={title || "Article title"} />
+                  </label>
+                  {duplicateTitle && (
+                    <p className="flex items-start gap-1.5 rounded-lg bg-amber-50 p-2 text-[11px] text-amber-800">
+                      <AlertTriangle className="mt-0.5 size-3.5 shrink-0" />Duplicate SEO title matches &ldquo;{duplicateTitle.title}&rdquo;.
+                    </p>
+                  )}
+
+                  <label className="block text-xs font-medium text-slate-700">
+                    SEO description <span className="float-right font-normal text-slate-400">{resolvedSeoDesc.length} chars (guide: 150–160)</span>
+                    <textarea name="seoDescription" maxLength={320} rows={3} value={seoDescription} onChange={e => setSeoDescription(e.target.value)} className={input} placeholder={excerpt || "Article summary"} />
+                  </label>
+                  {duplicateDesc && (
+                    <p className="flex items-start gap-1.5 rounded-lg bg-amber-50 p-2 text-[11px] text-amber-800">
+                      <AlertTriangle className="mt-0.5 size-3.5 shrink-0" />Duplicate meta description matches &ldquo;{duplicateDesc.title}&rdquo;.
+                    </p>
+                  )}
+
+                  <div className="rounded-xl border border-slate-100 bg-slate-50 p-3">
+                    <p className="truncate text-[11px] text-emerald-700">{canonicalUrl || `https://alfa-gulf.com/news/${slug || "your-story"}`}</p>
+                    <p className="mt-0.5 break-words text-sm font-medium text-brand">{resolvedSeoTitle}</p>
+                    <p className="mt-1 break-words text-xs text-slate-600">{resolvedSeoDesc || "Your search snippet summary appears here."}</p>
+                  </div>
+
+                  <label className="block text-xs font-medium text-slate-700">
+                    Canonical URL override (optional)
+                    <input name="canonicalUrl" maxLength={500} value={canonicalUrl} onChange={e => setCanonicalUrl(e.target.value)} className={input} placeholder={`https://alfa-gulf.com/news/${slug || "your-story"}`} />
+                    {canonicalUrl && !validCanonical(canonicalUrl) && (
+                      <span className="mt-1 block text-[11px] text-red-700">Use a clean HTTPS URL without query parameters or hash.</span>
+                    )}
+                  </label>
+
+                  <label className="flex items-center justify-between rounded-xl bg-slate-50 p-3 text-xs font-medium text-slate-700">
+                    Noindex (hide from search engines)
+                    <input type="checkbox" name="noindex" checked={noindex} onChange={e => setNoindex(e.target.checked)} className="size-4 accent-brand" />
+                  </label>
+                </div>
+
+                <div className="space-y-4">
+                  <details className="rounded-xl border border-slate-200 p-3">
+                    <summary className="cursor-pointer text-xs font-semibold text-slate-700">Open Graph &amp; X card overrides</summary>
+                    <div className="mt-3 space-y-3">
+                      <label className="block text-[11px] font-medium text-slate-600">OG title<input name="ogTitle" maxLength={120} value={ogTitle} onChange={e => setOgTitle(e.target.value)} className={input} placeholder="Defaults to SEO title" /></label>
+                      <label className="block text-[11px] font-medium text-slate-600">OG description<textarea name="ogDescription" maxLength={300} rows={2} value={ogDescription} onChange={e => setOgDescription(e.target.value)} className={input} placeholder="Defaults to meta description" /></label>
+                      <label className="block text-[11px] font-medium text-slate-600">OG image URL<input name="ogImage" maxLength={2000} value={ogImage} onChange={e => setOgImage(e.target.value)} className={input} placeholder="Defaults to cover image" /></label>
+                      <label className="block text-[11px] font-medium text-slate-600">X / Twitter title<input name="twitterTitle" maxLength={120} value={twitterTitle} onChange={e => setTwitterTitle(e.target.value)} className={input} placeholder="Defaults to OG/SEO title" /></label>
+                      <label className="block text-[11px] font-medium text-slate-600">X / Twitter description<textarea name="twitterDescription" maxLength={300} rows={2} value={twitterDescription} onChange={e => setTwitterDescription(e.target.value)} className={input} placeholder="Defaults to OG/meta description" /></label>
+                    </div>
+                  </details>
+
+                  <details className="rounded-xl border border-slate-200 p-3">
+                    <summary className="cursor-pointer text-xs font-semibold text-slate-700">Advisory SEO checks ({seoReport.checks.filter(c => c.passed).length}/{seoReport.checks.length})</summary>
+                    <ul className="mt-3 space-y-2 text-xs">
+                      {seoReport.checks.map(check => (
+                        <li key={check.id} className="flex items-start gap-2">
+                          {check.passed ? (
+                            <CheckCircle2 className="mt-0.5 size-3.5 shrink-0 text-green-600" />
+                          ) : check.severity === "warn" ? (
+                            <AlertTriangle className="mt-0.5 size-3.5 shrink-0 text-amber-600" />
+                          ) : (
+                            <Info className="mt-0.5 size-3.5 shrink-0 text-slate-400" />
+                          )}
+                          <span className="min-w-0">
+                            <span className="block font-medium text-slate-800">{check.label}</span>
+                            <span className="block text-[11px] text-slate-500">{check.detail}</span>
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+
+                  {linkSuggestions.length > 0 && (
+                    <div className="rounded-xl border border-slate-200 p-3">
+                      <p className="text-xs font-semibold text-slate-700">Internal link suggestions</p>
+                      <ul className="mt-2 space-y-1.5">
+                        {linkSuggestions.map(s => (
+                          <li key={s.href} className="flex items-center justify-between gap-2 text-[11px]">
+                            <span className="truncate text-slate-600">{s.title}</span>
+                            <button
+                              type="button"
+                              onClick={() => handleInsertLink({ text: s.title, href: s.href, newTab: false })}
+                              className="shrink-0 font-medium text-brand hover:underline"
+                            >
+                              Insert
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </section>
           </div>
 
           {/* Right sidebar */}
-          <aside className="space-y-6">
+          <aside className="space-y-6 xl:sticky xl:top-6">
             {/* Cover image */}
             <section className={card}>
               <h2 className="flex items-center gap-2 border-b border-slate-100 p-5 font-semibold">
@@ -977,127 +1103,6 @@ export function ArticleEditor({
                   Show table of contents
                   <input type="checkbox" name="showToc" checked={showToc} onChange={e => setShowToc(e.target.checked)} className="size-4 accent-brand" />
                 </label>
-              </div>
-            </section>
-
-            {/* SEO & Search Appearance */}
-            <section id="seo-panel" className={card}>
-              <div className="flex items-center justify-between border-b border-slate-100 p-5">
-                <h2 className="flex items-center gap-2 font-semibold"><Sparkles className="size-4 text-brand" />SEO &amp; search preview</h2>
-                <span className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${scoreColor}`}>{seoReport.score}/100</span>
-              </div>
-              <div className="space-y-4 p-5">
-                <label className="block text-xs font-medium text-slate-700">
-                  Primary keyword
-                  <input name="primaryKeyword" maxLength={100} value={primaryKeyword} onChange={e => setPrimaryKeyword(e.target.value)} className={input} placeholder="e.g. MEP coordination Saudi Arabia" />
-                </label>
-                <div>
-                  <label htmlFor="sec-kw-input" className="text-xs font-medium text-slate-700">Secondary keywords</label>
-                  <div className="mt-1.5 flex flex-wrap gap-1">
-                    {secondaryKeywords.map(kw => (
-                      <span key={kw} className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] text-slate-700">
-                        {kw}
-                        <button type="button" aria-label={`Remove keyword ${kw}`} onClick={() => setSecondaryKeywords(prev => prev.filter(v => v !== kw))}><X className="size-3" /></button>
-                      </span>
-                    ))}
-                  </div>
-                  <div className="flex items-end gap-2">
-                    <input id="sec-kw-input" value={secKwInput} onChange={e => setSecKwInput(e.target.value)} onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); addSecondaryKeywords() } }} placeholder="Comma-separated" className={input} />
-                    <button type="button" onClick={addSecondaryKeywords} className={button}>Add</button>
-                  </div>
-                </div>
-
-                <label className="block text-xs font-medium text-slate-700">
-                  SEO title <span className="float-right font-normal text-slate-400">{(seoTitle || title).length} chars (guide: 50–60)</span>
-                  <input name="seoTitle" maxLength={120} value={seoTitle} onChange={e => setSeoTitle(e.target.value)} className={input} placeholder={title || "Article title"} />
-                </label>
-                {duplicateTitle && (
-                  <p className="flex items-start gap-1.5 rounded-lg bg-amber-50 p-2 text-[11px] text-amber-800">
-                    <AlertTriangle className="mt-0.5 size-3.5 shrink-0" />Duplicate SEO title matches &ldquo;{duplicateTitle.title}&rdquo;.
-                  </p>
-                )}
-
-                <label className="block text-xs font-medium text-slate-700">
-                  SEO description <span className="float-right font-normal text-slate-400">{resolvedSeoDesc.length} chars (guide: 150–160)</span>
-                  <textarea name="seoDescription" maxLength={320} rows={3} value={seoDescription} onChange={e => setSeoDescription(e.target.value)} className={input} placeholder={excerpt || "Article summary"} />
-                </label>
-                {duplicateDesc && (
-                  <p className="flex items-start gap-1.5 rounded-lg bg-amber-50 p-2 text-[11px] text-amber-800">
-                    <AlertTriangle className="mt-0.5 size-3.5 shrink-0" />Duplicate meta description matches &ldquo;{duplicateDesc.title}&rdquo;.
-                  </p>
-                )}
-
-                <div className="rounded-xl border border-slate-100 bg-slate-50 p-3">
-                  <p className="truncate text-[11px] text-emerald-700">{canonicalUrl || `https://alfa-gulf.com/news/${slug || "your-story"}`}</p>
-                  <p className="mt-0.5 break-words text-sm font-medium text-brand">{resolvedSeoTitle}</p>
-                  <p className="mt-1 break-words text-xs text-slate-600">{resolvedSeoDesc || "Your search snippet summary appears here."}</p>
-                </div>
-
-                <label className="block text-xs font-medium text-slate-700">
-                  Canonical URL override (optional)
-                  <input name="canonicalUrl" maxLength={500} value={canonicalUrl} onChange={e => setCanonicalUrl(e.target.value)} className={input} placeholder={`https://alfa-gulf.com/news/${slug || "your-story"}`} />
-                  {canonicalUrl && !validCanonical(canonicalUrl) && (
-                    <span className="mt-1 block text-[11px] text-red-700">Use a clean HTTPS URL without query parameters or hash.</span>
-                  )}
-                </label>
-
-                <label className="flex items-center justify-between rounded-xl bg-slate-50 p-3 text-xs font-medium text-slate-700">
-                  Noindex (hide from search engines)
-                  <input type="checkbox" name="noindex" checked={noindex} onChange={e => setNoindex(e.target.checked)} className="size-4 accent-brand" />
-                </label>
-
-                <details className="rounded-xl border border-slate-200 p-3">
-                  <summary className="cursor-pointer text-xs font-semibold text-slate-700">Open Graph &amp; X card overrides</summary>
-                  <div className="mt-3 space-y-3">
-                    <label className="block text-[11px] font-medium text-slate-600">OG title<input name="ogTitle" maxLength={120} value={ogTitle} onChange={e => setOgTitle(e.target.value)} className={input} placeholder="Defaults to SEO title" /></label>
-                    <label className="block text-[11px] font-medium text-slate-600">OG description<textarea name="ogDescription" maxLength={300} rows={2} value={ogDescription} onChange={e => setOgDescription(e.target.value)} className={input} placeholder="Defaults to meta description" /></label>
-                    <label className="block text-[11px] font-medium text-slate-600">OG image URL<input name="ogImage" maxLength={2000} value={ogImage} onChange={e => setOgImage(e.target.value)} className={input} placeholder="Defaults to cover image" /></label>
-                    <label className="block text-[11px] font-medium text-slate-600">X / Twitter title<input name="twitterTitle" maxLength={120} value={twitterTitle} onChange={e => setTwitterTitle(e.target.value)} className={input} placeholder="Defaults to OG/SEO title" /></label>
-                    <label className="block text-[11px] font-medium text-slate-600">X / Twitter description<textarea name="twitterDescription" maxLength={300} rows={2} value={twitterDescription} onChange={e => setTwitterDescription(e.target.value)} className={input} placeholder="Defaults to OG/meta description" /></label>
-                  </div>
-                </details>
-
-                <details open className="rounded-xl border border-slate-200 p-3">
-                  <summary className="cursor-pointer text-xs font-semibold text-slate-700">Advisory SEO checks ({seoReport.checks.filter(c => c.passed).length}/{seoReport.checks.length})</summary>
-                  <p className="mt-1 text-[10px] text-slate-500">Suggestions are advisory and never block saving.</p>
-                  <ul className="mt-2.5 space-y-2 text-xs">
-                    {seoReport.checks.map(check => (
-                      <li key={check.id} className="flex items-start gap-2">
-                        {check.passed ? (
-                          <CheckCircle2 className="mt-0.5 size-3.5 shrink-0 text-green-600" />
-                        ) : check.severity === "warn" ? (
-                          <AlertTriangle className="mt-0.5 size-3.5 shrink-0 text-amber-600" />
-                        ) : (
-                          <Info className="mt-0.5 size-3.5 shrink-0 text-slate-400" />
-                        )}
-                        <span className="min-w-0">
-                          <span className="block font-medium text-slate-800">{check.label}</span>
-                          <span className="block text-[11px] text-slate-500">{check.detail}</span>
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-
-                {linkSuggestions.length > 0 && (
-                  <div className="rounded-xl border border-slate-200 p-3">
-                    <p className="text-xs font-semibold text-slate-700">Internal link suggestions</p>
-                    <ul className="mt-2 space-y-1.5">
-                      {linkSuggestions.map(s => (
-                        <li key={s.href} className="flex items-center justify-between gap-2 text-[11px]">
-                          <span className="truncate text-slate-600">{s.title}</span>
-                          <button
-                            type="button"
-                            onClick={() => handleInsertLink({ text: s.title, href: s.href, newTab: false })}
-                            className="shrink-0 font-medium text-brand hover:underline"
-                          >
-                            Insert
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
               </div>
             </section>
           </aside>

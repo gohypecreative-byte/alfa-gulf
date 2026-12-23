@@ -57,12 +57,31 @@ function extractText(node: React.ReactNode): string {
   return ""
 }
 
-function renderChunk(chunk: string, seenIds: Map<string, number>) {
-  const nextId = (children: React.ReactNode) => {
-    const base = slugifyHeading(extractText(children))
-    const count = seenIds.get(base) || 0
-    seenIds.set(base, count + 1)
-    return count ? `${base}-${count + 1}` : base
+function buildLineIdMap(markdown: string): Map<number, string> {
+  const lines = markdown.replace(/\r\n?/g, "\n").split("\n")
+  const map = new Map<number, string>()
+  const seen = new Map<string, number>()
+  let inCode = false
+  for (let i = 0; i < lines.length; i++) {
+    const trimmed = lines[i].trim()
+    if (/^```/.test(trimmed)) { inCode = !inCode; continue }
+    if (inCode) continue
+    const match = trimmed.match(/^(#{1,6})\s+(.+?)\s*#*\s*$/)
+    if (!match) continue
+    const base = slugifyHeading(match[2].replace(/[`*_~==]/g, ""))
+    const count = seen.get(base) || 0
+    seen.set(base, count + 1)
+    map.set(i + 1, count ? `${base}-${count + 1}` : base)
+  }
+  return map
+}
+
+function renderChunk(chunk: string) {
+  const processed = preprocessMarkdown(chunk)
+  const lineIds = buildLineIdMap(processed)
+  const idFor = (node: { position?: { start?: { line?: number } } } | undefined, children: React.ReactNode) => {
+    const line = node?.position?.start?.line
+    return (line && lineIds.get(line)) || slugifyHeading(extractText(children))
   }
 
   return (
@@ -70,12 +89,12 @@ function renderChunk(chunk: string, seenIds: Map<string, number>) {
       remarkPlugins={[remarkGfm]}
       skipHtml
       components={{
-        h1: ({ children }) => <h2 id={nextId(children)} className="mb-4 mt-10 scroll-mt-28 text-3xl font-semibold leading-tight text-slate-900">{children}</h2>,
-        h2: ({ children }) => <h2 id={nextId(children)} className="mb-4 mt-9 scroll-mt-28 text-2xl font-semibold leading-tight text-slate-900">{children}</h2>,
-        h3: ({ children }) => <h3 id={nextId(children)} className="mb-3 mt-7 scroll-mt-28 text-xl font-semibold text-slate-900">{children}</h3>,
-        h4: ({ children }) => <h4 id={nextId(children)} className="mb-2 mt-6 scroll-mt-28 text-lg font-semibold text-slate-900">{children}</h4>,
-        h5: ({ children }) => <h5 id={nextId(children)} className="mb-2 mt-5 scroll-mt-28 text-base font-semibold text-slate-900">{children}</h5>,
-        h6: ({ children }) => <h6 id={nextId(children)} className="mb-2 mt-5 scroll-mt-28 text-sm font-semibold uppercase tracking-wide text-slate-700">{children}</h6>,
+        h1: ({ node, children }) => <h2 id={idFor(node, children)} className="mb-4 mt-10 scroll-mt-28 text-3xl font-semibold leading-tight text-slate-900">{children}</h2>,
+        h2: ({ node, children }) => <h2 id={idFor(node, children)} className="mb-4 mt-9 scroll-mt-28 text-2xl font-semibold leading-tight text-slate-900">{children}</h2>,
+        h3: ({ node, children }) => <h3 id={idFor(node, children)} className="mb-3 mt-7 scroll-mt-28 text-xl font-semibold text-slate-900">{children}</h3>,
+        h4: ({ node, children }) => <h4 id={idFor(node, children)} className="mb-2 mt-6 scroll-mt-28 text-lg font-semibold text-slate-900">{children}</h4>,
+        h5: ({ node, children }) => <h5 id={idFor(node, children)} className="mb-2 mt-5 scroll-mt-28 text-base font-semibold text-slate-900">{children}</h5>,
+        h6: ({ node, children }) => <h6 id={idFor(node, children)} className="mb-2 mt-5 scroll-mt-28 text-sm font-semibold uppercase tracking-wide text-slate-700">{children}</h6>,
         p: ({ children }) => <p className="my-4 whitespace-pre-wrap">{children}</p>,
         ul: ({ children }) => <ul className="my-4 list-disc space-y-2 pl-6">{children}</ul>,
         ol: ({ children }) => <ol className="my-4 list-decimal space-y-2 pl-6">{children}</ol>,
@@ -133,14 +152,13 @@ function renderChunk(chunk: string, seenIds: Map<string, number>) {
         td: ({ children }) => <td className="border-t border-slate-100 p-3">{children}</td>,
       }}
     >
-      {preprocessMarkdown(chunk)}
+      {processed}
     </ReactMarkdown>
   )
 }
 
 export function MarkdownContent({ content }: { content: string }) {
   const blocks = parseAlignmentBlocks(content)
-  const seenIds = new Map<string, number>()
   return (
     <div className="blog-markdown min-w-0 break-words text-base leading-8 text-slate-700">
       {blocks.map((block, index) => (
@@ -148,7 +166,7 @@ export function MarkdownContent({ content }: { content: string }) {
           key={index}
           className={block.align === "center" ? "text-center" : block.align === "right" ? "text-right" : undefined}
         >
-          {renderChunk(block.body, seenIds)}
+          {renderChunk(block.body)}
         </div>
       ))}
     </div>

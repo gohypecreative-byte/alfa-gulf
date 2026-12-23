@@ -22,11 +22,16 @@ ALTER TABLE blog_posts
 
 CREATE TABLE IF NOT EXISTS blog_revisions (
   id BIGSERIAL PRIMARY KEY,
-  slug TEXT NOT NULL REFERENCES blog_posts(slug) ON DELETE CASCADE,
+  slug TEXT NOT NULL REFERENCES blog_posts(slug) ON DELETE CASCADE ON UPDATE CASCADE,
   snapshot JSONB NOT NULL,
   created_by TEXT NOT NULL DEFAULT '',
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+ALTER TABLE blog_revisions DROP CONSTRAINT IF EXISTS blog_revisions_slug_fkey;
+ALTER TABLE blog_revisions
+  ADD CONSTRAINT blog_revisions_slug_fkey
+  FOREIGN KEY (slug) REFERENCES blog_posts(slug)
+  ON DELETE CASCADE ON UPDATE CASCADE;
 CREATE INDEX IF NOT EXISTS blog_revisions_slug_idx ON blog_revisions (slug, created_at DESC);
 
 CREATE TABLE IF NOT EXISTS blog_redirects (
