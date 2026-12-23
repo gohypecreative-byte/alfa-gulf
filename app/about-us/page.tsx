@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import { Building2, ArrowRight, ArrowUpRight, Phone, Mail, MapPin, Flame, Zap, Wrench, Camera, Trees, Package, Wind, Hammer, CheckCircle2 } from "lucide-react"
@@ -65,6 +66,25 @@ const DIVISIONS = [
     icon: Hammer,
   },
 ]
+
+export const metadata: Metadata = {
+  title: "About Alfa Gulf | Construction & IT Company in Al Khobar",
+  description: "Learn about Alfa Gulf Technologies & Construction Company in Al Khobar ? our mission, ISO certifications, and integrated civil, MEP and IT capabilities across Saudi Arabia.",
+  alternates: { canonical: "https://alfa-gulf.com/about-us" },
+  openGraph: {
+    type: "website",
+    title: "About Alfa Gulf | Construction & IT Company in Al Khobar",
+    description: "Learn about Alfa Gulf Technologies & Construction Company in Al Khobar ? our mission, ISO certifications, and integrated civil, MEP and IT capabilities across Saudi Arabia.",
+    url: "https://alfa-gulf.com/about-us",
+    images: [{ url: "https://alfa-gulf.com/service-img/site-camp-02.jpg", alt: "Alfa Gulf project site in Saudi Arabia" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About Alfa Gulf | Construction & IT Company in Al Khobar",
+    description: "Learn about Alfa Gulf Technologies & Construction Company in Al Khobar ? our mission, ISO certifications, and integrated civil, MEP and IT capabilities across Saudi Arabia.",
+    images: ["https://alfa-gulf.com/service-img/site-camp-02.jpg"],
+  },
+}
 
 export default function AboutUsPage() {
   return (

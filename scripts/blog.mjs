@@ -39,6 +39,7 @@ try {
     await client.query(await readFile(new URL("../db/migrations/001-blog.sql", import.meta.url), "utf8"))
     await client.query(await readFile(new URL("../db/migrations/002-admin.sql", import.meta.url), "utf8"))
     await client.query(await readFile(new URL("../db/migrations/003-editor.sql", import.meta.url), "utf8"))
+    await client.query(await readFile(new URL("../db/migrations/004-brief.sql", import.meta.url), "utf8"))
   } else if (command === "admin") {
     const username = filename || "admin"
     if (!/^[a-zA-Z0-9_.@-]{3,80}$/.test(username)) throw new Error("Use a username of 3–80 letters, numbers, or . _ @ -")

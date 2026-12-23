@@ -9,10 +9,10 @@ if (!process.env.DATABASE_URL) {
 const client = new pg.Client({ connectionString: process.env.DATABASE_URL, connectionTimeoutMillis: 5000, statement_timeout: 5000 })
 try {
   await client.connect()
-  const { rows } = await client.query("SELECT current_database() AS database, current_user AS username, to_regclass('public.blog_posts') IS NOT NULL AS blog_ready, to_regclass('public.blog_admin') IS NOT NULL AS admin_ready, to_regclass('public.blog_images') IS NOT NULL AND EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema='public' AND table_name='blog_posts' AND column_name='tags') AS editor_ready")
+  const { rows } = await client.query("SELECT current_database() AS database, current_user AS username, to_regclass('public.blog_posts') IS NOT NULL AS blog_ready, to_regclass('public.blog_admin') IS NOT NULL AS admin_ready, to_regclass('public.blog_images') IS NOT NULL AND EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema='public' AND table_name='blog_posts' AND column_name='tags') AS editor_ready, to_regclass('public.blog_revisions') IS NOT NULL AND to_regclass('public.blog_redirects') IS NOT NULL AND EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema='public' AND table_name='blog_posts' AND column_name='primary_keyword') AS brief_ready")
   console.table(rows)
   console.log("Database connection succeeded. This check did not change any data.")
-  if (!rows[0].blog_ready || !rows[0].admin_ready || !rows[0].editor_ready) {
+  if (!rows[0].blog_ready || !rows[0].admin_ready || !rows[0].editor_ready || !rows[0].brief_ready) {
     console.log("Some blog tables are missing. Apply the blog migrations during your VPS setup.")
     process.exitCode = 1
   }

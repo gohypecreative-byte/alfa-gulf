@@ -61,9 +61,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }))
 
   for (const post of await getPosts()) {
+    if (post.noindex) continue
     entries.push({
-      url: `${BASE}/news/${post.slug}`,
-      lastModified: now,
+      url: post.canonicalUrl || `${BASE}/news/${post.slug}`,
+      lastModified: post.updatedAt ? new Date(post.updatedAt) : post.publishedAt ? new Date(post.publishedAt) : now,
       changeFrequency: "monthly",
       priority: 0.7,
     })

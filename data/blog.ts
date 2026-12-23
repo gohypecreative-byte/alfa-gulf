@@ -1,4 +1,38 @@
-export type BlogPost = { slug: string; title: string; category: string; image: string; alt: string; excerpt: string; sections: { title: string; text: string }[]; publishedAt?: string | Date; seoTitle?: string; seoDescription?: string; content?: string; tags?: string[] }
+export type BlogFaqItem = { question: string; answer: string }
+export type BlogPost = {
+  slug: string
+  title: string
+  category: string
+  image: string
+  alt: string
+  excerpt: string
+  sections: { title: string; text: string }[]
+  publishedAt?: string | Date
+  updatedAt?: string | Date
+  published?: boolean
+  seoTitle?: string
+  seoDescription?: string
+  content?: string
+  tags?: string[]
+  authorName?: string
+  authorRole?: string
+  primaryKeyword?: string
+  secondaryKeywords?: string[]
+  canonicalUrl?: string
+  noindex?: boolean
+  ogTitle?: string
+  ogDescription?: string
+  ogImage?: string
+  twitterTitle?: string
+  twitterDescription?: string
+  imageCaption?: string
+  imageDecorative?: boolean
+  faq?: BlogFaqItem[]
+  relatedServices?: string[]
+  ctaLabel?: string
+  ctaHref?: string
+  showToc?: boolean
+}
 export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "coordinating-building-services",

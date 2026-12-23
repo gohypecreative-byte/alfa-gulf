@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import { VideoScrollHero } from "@/components/sections/hero"
 import { CategoriesSection } from "@/components/sections/categories"
 import HeroScrollVideoReveal from "@/components/ui/hero-scroll-video-pin-reveal"
@@ -6,9 +7,43 @@ import { HomeServices } from "@/components/sections/home-services"
 import { ProjectsCoverflowSection } from "@/components/sections/projects-coverflow"
 import { ImageTextReveal } from "@/components/ui/image-text-reveal"
 
+export const metadata: Metadata = {
+  title: "Alfa Gulf | Technologies & Construction Company",
+  description: "Alfa Gulf delivers construction, MEP, HVAC, fire safety, IT infrastructure, CCTV and B2B material supply for projects across Saudi Arabia.",
+  alternates: { canonical: "https://alfa-gulf.com" },
+  openGraph: {
+    type: "website",
+    title: "Alfa Gulf | Technologies & Construction Company",
+    description: "Alfa Gulf delivers construction, MEP, HVAC, fire safety, IT infrastructure, CCTV and B2B material supply for projects across Saudi Arabia.",
+    url: "https://alfa-gulf.com",
+    images: [{ url: "https://alfa-gulf.com/alfa-gulf-logo-transparent.png", alt: "Alfa Gulf logo" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Alfa Gulf | Technologies & Construction Company",
+    description: "Alfa Gulf delivers construction, MEP, HVAC, fire safety, IT infrastructure, CCTV and B2B material supply for projects across Saudi Arabia.",
+    images: ["https://alfa-gulf.com/alfa-gulf-logo-transparent.png"],
+  },
+}
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://alfa-gulf.com/#organization",
+  name: "Alfa Gulf Technologies & Construction Company",
+  url: "https://alfa-gulf.com",
+  logo: { "@type": "ImageObject", url: "https://alfa-gulf.com/alfa-gulf-logo-transparent.png" },
+  address: { "@type": "PostalAddress", addressLocality: "Al Khobar", addressCountry: "SA" },
+  sameAs: [
+    "https://www.linkedin.com/company/alfa-gulf-technologies-and-construction/",
+    "https://www.instagram.com/alfa.gulf/",
+  ],
+}
+
 export default function Home() {
   return (
     <div className="bg-white text-slate-900 min-h-screen">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c") }} />
       {/* 1. Autoplaying Hero */}
       <VideoScrollHero />
 

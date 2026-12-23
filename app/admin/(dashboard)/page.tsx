@@ -1,15 +1,75 @@
-import Link from "next/link"
 import { requireAdmin } from "@/lib/admin"
-import { database } from "@/lib/blog"
+import { getAdminPosts } from "@/lib/blog"
+import { articleContent } from "@/lib/blog-content"
+import { evaluateBlogSeo } from "@/lib/blog-seo"
 import { logout } from "../actions"
+import { AdminDashboard, type DashboardArticle } from "@/components/blog/admin-dashboard"
+
+const SAVED_MESSAGES: Record<string, string> = {
+  "1": "Article saved.",
+  draft: "Draft saved.",
+  schedule: "Article scheduled (UTC).",
+  publish: "Article published.",
+}
 
 export default async function Dashboard({ searchParams }: { searchParams: Promise<{ saved?: string }> }) {
   const username = await requireAdmin()
   const { saved } = await searchParams
-  const { rows } = await database().query("SELECT slug,title,category,published,published_at,updated_at FROM blog_posts ORDER BY updated_at DESC")
-  return <><header className="flex flex-wrap items-start justify-between gap-5"><div><h1 className="text-3xl font-medium tracking-tight">Blog & SEO</h1><p className="mt-2 text-slate-600">Manage your journal, from first draft to search results.</p></div><form action={logout}><button className="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm">Sign out ({username})</button></form></header>
-    {saved && <p role="status" className="mt-6 rounded-md bg-green-50 p-4 text-green-800">Article saved.</p>}
-    <div className="my-8 flex items-center justify-between"><p className="text-slate-600">{rows.length} articles</p><Link href="/admin/editor" className="rounded-md bg-brand px-5 py-3 text-sm font-medium text-white">Write an article</Link></div>
-    <div className="divide-y divide-slate-200 overflow-hidden rounded-xl border border-slate-200 bg-white">{rows.length === 0 && <p className="p-8 text-slate-600">Your journal starts here. Write your first article or load the sample drafts.</p>}{rows.map(post => <div key={post.slug} className="flex flex-wrap items-center justify-between gap-4 p-6"><div><p className="text-xs font-medium text-brand">{post.category} / {post.published ? (new Date(post.published_at)>new Date() ? "Scheduled" : "Published") : "Draft"}</p><h2 className="mt-2 text-lg font-medium">{post.title}</h2><p className="mt-2 text-xs text-slate-500">Updated {new Date(post.updated_at).toLocaleDateString("en-GB", { timeZone: "UTC" })}</p></div><div className="flex gap-5 text-sm font-medium text-brand">{post.published && new Date(post.published_at)<=new Date() && <Link href={`/news/${post.slug}`}>View article</Link>}<Link href={`/admin/editor?slug=${encodeURIComponent(post.slug)}`} className="underline underline-offset-4">Edit article</Link></div></div>)}</div>
-  </>
+  const rows = await getAdminPosts()
+  const now = new Date()
+
+  const articles: DashboardArticle[] = rows.map(post => {
+    const content = articleContent({ content: post.content, sections: post.sections || [] })
+    const seo = evaluateBlogSeo({
+      title: post.title,
+      slug: post.slug,
+      excerpt: post.excerpt,
+      content,
+      seoTitle: post.seoTitle,
+      seoDescription: post.seoDescription,
+      primaryKeyword: post.primaryKeyword,
+      secondaryKeywords: post.secondaryKeywords,
+      image: post.image,
+      alt: post.alt,
+      imageDecorative: post.imageDecorative,
+      faqCount: Array.isArray(post.faq) ? post.faq.length : 0,
+      noindex: post.noindex,
+    })
+    const publishedAt = post.publishedAt ? new Date(post.publishedAt) : now
+    const status = post.published ? (publishedAt > now ? "scheduled" : "published") : "draft"
+    return {
+      slug: post.slug,
+      title: post.title,
+      category: post.category,
+      tags: post.tags || [],
+      status,
+      noindex: Boolean(post.noindex),
+      publishedAt: publishedAt.toISOString(),
+      updatedAt: post.updatedAt ? new Date(post.updatedAt).toISOString() : publishedAt.toISOString(),
+      seoScore: seo.score,
+      weakChecks: seo.checks.filter(c => !c.passed).length,
+    }
+  })
+
+  return (
+    <>
+      <header className="mb-6 flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-medium tracking-tight">Blog &amp; SEO</h1>
+          <p className="mt-1.5 text-sm text-slate-600">Manage drafts, scheduled stories, revisions, media, and search previews.</p>
+        </div>
+        <form action={logout}>
+          <button className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-medium hover:bg-slate-50">
+            Sign out ({username})
+          </button>
+        </form>
+      </header>
+      {saved && (
+        <p role="status" className="mb-5 rounded-xl bg-green-50 p-4 text-sm text-green-800">
+          {SAVED_MESSAGES[saved] || "Article saved."}
+        </p>
+      )}
+      <AdminDashboard articles={articles} gaConfigured={Boolean(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID)} />
+    </>
+  )
 }
