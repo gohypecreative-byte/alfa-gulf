@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next"
-import { BLOG_POSTS } from "@/data/blog"
+import { getPosts } from "@/lib/blog"
 
 const BASE = "https://alfa-gulf.com"
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date()
 
   const staticPages = [
@@ -60,7 +60,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: path === "" ? 1 : path === "/services" ? 0.9 : 0.8,
   }))
 
-  for (const post of BLOG_POSTS) {
+  for (const post of await getPosts()) {
     entries.push({
       url: `${BASE}/news/${post.slug}`,
       lastModified: now,

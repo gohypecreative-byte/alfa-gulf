@@ -1,4 +1,5 @@
-﻿export const BLOG_POSTS = [
+export type BlogPost = { slug: string; title: string; category: string; image: string; alt: string; excerpt: string; sections: { title: string; text: string }[]; publishedAt?: string | Date; seoTitle?: string; seoDescription?: string; content?: string; tags?: string[] }
+export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "coordinating-building-services",
     title: "Behind the ceiling: bringing building services together",
@@ -52,5 +53,3 @@
     ],
   },
 ]
-
-export type BlogPost = (typeof BLOG_POSTS)[number]

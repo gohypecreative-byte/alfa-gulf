@@ -31,7 +31,7 @@ export const TextHoverEffect = ({
   }, [cursor]);
 
   // Adjust viewBox for longer text like "ALFA GULF" while keeping exact scale for "Nurui"
-  const viewBox = text.length > 5 ? "0 0 520 100" : "0 0 300 100";
+  const viewBox = text.length > 5 ? "0 10 520 80" : "0 10 300 80";
 
   return (
     <svg
@@ -87,22 +87,21 @@ export const TextHoverEffect = ({
       </defs>
       <text
         x="50%"
-        y="50%"
+        y="50"
         textAnchor="middle"
         dominantBaseline="middle"
         strokeWidth="0.35"
-        className="fill-transparent stroke-slate-200 font-[helvetica,Arial,sans-serif] text-7xl font-bold"
-        style={{ opacity: hovered ? 0.7 : 0.4 }}
+        className="fill-brand stroke-brand font-[helvetica,Arial,sans-serif] text-7xl font-bold"
       >
         {text}
       </text>
       <motion.text
         x="50%"
-        y="50%"
+        y="50"
         textAnchor="middle"
         dominantBaseline="middle"
-        strokeWidth="0.35"
-        className="fill-transparent stroke-brand font-[helvetica,Arial,sans-serif] text-7xl font-bold"
+        strokeWidth="0.6"
+        className="fill-transparent stroke-brand-hover font-[helvetica,Arial,sans-serif] text-7xl font-bold"
         initial={{ strokeDashoffset: 1000, strokeDasharray: 1000 }}
         animate={{
           strokeDashoffset: 0,
@@ -117,13 +116,15 @@ export const TextHoverEffect = ({
       </motion.text>
       <text
         x="50%"
-        y="50%"
+        y="50"
         textAnchor="middle"
         dominantBaseline="middle"
+        fill="url(#textGradient)"
         stroke="url(#textGradient)"
         strokeWidth="0.45"
         mask="url(#textMask)"
-        className="fill-transparent font-[helvetica,Arial,sans-serif] text-7xl font-bold"
+        className="font-[helvetica,Arial,sans-serif] text-7xl font-bold transition-opacity duration-200"
+        style={{ opacity: hovered ? 1 : 0 }}
       >
         {text}
       </text>

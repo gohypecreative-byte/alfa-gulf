@@ -50,7 +50,7 @@ export function HoverFooter() {
   ];
 
   return (
-    <footer className="w-full bg-white relative h-fit overflow-hidden text-slate-800 section-space">
+    <footer className="w-full bg-white relative h-fit overflow-hidden text-slate-800 pt-10 pb-2 sm:pt-12 sm:pb-3 lg:pt-16 lg:pb-4">
       <div className="site-container z-40 relative">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] gap-12 md:gap-8 lg:gap-12 pb-12">
           {/* Brand section */}
@@ -155,7 +155,7 @@ export function HoverFooter() {
       </div>
 
       {/* Wordmark in its own row without overlapping the footer information */}
-      <div className="w-full flex justify-center items-center h-24 sm:h-36 lg:h-44 mt-2 sm:mt-3 relative z-20 pointer-events-auto overflow-hidden">
+      <div className="w-full flex justify-center items-center h-16 sm:h-24 lg:h-28 mt-6 sm:mt-8 relative z-20 pointer-events-auto overflow-hidden">
         <TextHoverEffect text="ALFA GULF" className="w-full max-w-[1500px] px-2 sm:px-4 z-50" />
       </div>
 

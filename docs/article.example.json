@@ -1,0 +1,12 @@
+{
+  "slug": "coordinating-building-services",
+  "title": "Behind the ceiling: bringing building services together",
+  "excerpt": "How coordination connects mechanical, electrical and plumbing work on site.",
+  "category": "Construction",
+  "image": "/service-img/mep-01.jpg",
+  "alt": "Building services above an industrial workshop",
+  "published": false,
+  "sections": [
+    { "title": "One space, several systems", "text": "Ductwork, pipework and cable containment share the same space. Planning their routes helps installation teams work in sequence and keeps equipment accessible for maintenance." }
+  ]
+}

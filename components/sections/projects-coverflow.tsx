@@ -157,14 +157,80 @@ const CAROUSEL_PHOTOS = new Set([
   "/service-img/finishes-04.jpg",
 ]);
 
-export const ALFA_GULF_PROJECTS: CoverflowSlide[] = PROJECT_STAGES.flatMap((stage) =>
+const RECENT_SITE_PHOTOS: CoverflowSlide[] = [
+  {
+    src: "/WhatsApp Image 2026-12-17 at 3.51.40 PM.jpeg",
+    alt: "Site team installing concrete kerbs along a palm-lined road",
+    title: "Kerb installation",
+    subtitle: "Concrete kerbs being set and aligned along the roadside.",
+  },
+  {
+    src: "/WhatsApp Image 2026-12-17 at 3.51.39 PM.jpeg",
+    alt: "Workers cutting exposed reinforcement around a concrete base with electrical cables",
+    title: "Concrete base works",
+    subtitle: "Site team working around an existing concrete base and cable conduits.",
+  },
+  {
+    src: "/WhatsApp Image 2026-12-17 at 3.51.39 PM (1).jpeg",
+    alt: "Close-up of reinforcement cutting beside anchor bolts and cable conduits",
+    title: "Concrete base works",
+    subtitle: "Reinforcement cutting and preparation around the existing base.",
+  },
+  {
+    src: "/WhatsApp Image 2026-12-17 at 3.51.42 PM.jpeg",
+    alt: "Workers laying concrete bedding and positioning kerbstones beside a footpath",
+    title: "Kerb installation",
+    subtitle: "Concrete bedding and kerbstone placement beside the footpath.",
+  },
+  {
+    src: "/WhatsApp Image 2026-12-17 at 3.51.42 PM (1).jpeg",
+    alt: "Kerbstones arranged along a prepared trench beside an industrial facility",
+    title: "External works",
+    subtitle: "Setting out the kerb line around the facility grounds.",
+  },
+  {
+    src: "/WhatsApp Image 2026-12-17 at 3.51.42 PM (2).jpeg",
+    alt: "Alfa Gulf site team excavating ground beside the road",
+    title: "Ground preparation",
+    subtitle: "Excavation and ground preparation for external works.",
+  },
+  {
+    src: "/WhatsApp Image 2026-12-17 at 3.51.43 PM.jpeg",
+    alt: "Worker preparing a long trench alongside a paved parking area",
+    title: "Trenching works",
+    subtitle: "Preparing the trench along the edge of the paved area.",
+  },
+  {
+    src: "/WhatsApp Image 2026-12-17 at 3.51.43 PM (1).jpeg",
+    alt: "Site team aligning a new kerb line beside an existing walkway",
+    title: "Kerb alignment",
+    subtitle: "Kerbstones being aligned and set along the walkway.",
+  },
+  {
+    src: "/WhatsApp Image 2026-12-17 at 3.51.43 PM (2).jpeg",
+    alt: "Newly installed concrete kerb line around the industrial site",
+    title: "External works",
+    subtitle: "Progress on the new kerb line around the facility.",
+  },
+  {
+    src: "/WhatsApp Image 2026-12-17 at 3.51.44 PM.jpeg",
+    alt: "Two site team members discussing works beside an excavated trench",
+    title: "Site coordination",
+    subtitle: "On-site coordination during groundwork and kerb installation.",
+  },
+];
+
+export const ALFA_GULF_PROJECTS: CoverflowSlide[] = [
+  ...RECENT_SITE_PHOTOS,
+  ...PROJECT_STAGES.flatMap((stage) =>
   stage.photos.filter((photo) => CAROUSEL_PHOTOS.has(photo.src)).map((photo) => ({
     src: photo.src,
     alt: photo.alt,
     title: stage.title,
     subtitle: stage.summary,
   })),
-);
+  ),
+];
 
 function SiteClipCard({ clip }: { clip: SiteClip }) {
   const ref = React.useRef<HTMLVideoElement>(null);
@@ -228,9 +294,8 @@ export function ProjectsCoverflowSection() {
             Ongoing and recently completed works
           </h2>
           <p className="mt-4 text-zinc-600 text-base sm:text-lg leading-relaxed">
-            Real photos and footage from our sites, in the order we deliver a
-            project: floor, ceiling, electrical, MEP, fire systems, lighting and
-            finishes.
+            Real photos and footage from our sites: groundwork, kerb installation,
+            floor, ceiling, electrical, MEP, fire systems, lighting and finishes.
           </p>
         </div>
       </div>
