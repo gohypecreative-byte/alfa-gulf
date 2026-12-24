@@ -1,9 +1,36 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { useActionState, useMemo, useState } from "react"
 import Link from "next/link"
 import { Copy, ExternalLink, Search, Sparkles, Tag, Trash2, BarChart3 } from "lucide-react"
-import { duplicateArticle, removeTag, renameCategory } from "@/app/admin/actions"
+import { deleteArticle, duplicateArticle, removeTag, renameCategory } from "@/app/admin/actions"
+
+function DeleteArticleButton({ slug, title }: { slug: string; title: string }) {
+  const [state, action, pending] = useActionState(deleteArticle, { error: "" })
+
+  return (
+    <form
+      action={action}
+      onSubmit={event => {
+        if (!window.confirm(`Delete “${title}” permanently? This cannot be undone.`)) {
+          event.preventDefault()
+        }
+      }}
+      className="max-w-64"
+    >
+      <input type="hidden" name="slug" value={slug} />
+      <button
+        type="submit"
+        disabled={pending}
+        aria-label={`Delete article: ${title}`}
+        className="inline-flex items-center gap-1 rounded-lg border border-red-200 px-2.5 py-1.5 text-red-700 hover:bg-red-50 disabled:cursor-wait disabled:opacity-50"
+      >
+        <Trash2 className="size-3.5" />{pending ? "Deleting..." : "Delete"}
+      </button>
+      {state.error && <p role="alert" className="mt-2 text-xs text-red-700">{state.error}</p>}
+    </form>
+  )
+}
 
 export type DashboardArticle = {
   slug: string
@@ -173,6 +200,7 @@ export function AdminDashboard({
                 <Link href={`/admin/editor?slug=${encodeURIComponent(post.slug)}`} className="rounded-lg bg-brand-soft px-3 py-1.5 text-brand hover:bg-brand/15">
                   Edit article
                 </Link>
+                <DeleteArticleButton slug={post.slug} title={post.title} />
               </div>
             </div>
           ))

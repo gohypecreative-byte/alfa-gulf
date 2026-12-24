@@ -289,6 +289,38 @@ export async function saveArticle(_state: { error: string; savedAt?: string; slu
   redirect(`/admin?saved=${intent}`)
 }
 
+export async function deleteArticle(_state: { error: string }, form: FormData) {
+  await requireAdmin()
+  const slug = String(form.get("slug") || "").trim()
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) || slug.length > 150) {
+    return { error: "Invalid article. Reload the dashboard and try again." }
+  }
+
+  try {
+    const client = await database().connect()
+    try {
+      await client.query("BEGIN")
+      // Revisions are removed by the database's ON DELETE CASCADE constraint.
+      await client.query("DELETE FROM blog_posts WHERE slug=$1", [slug])
+      await client.query("DELETE FROM blog_redirects WHERE from_slug=$1 OR to_slug=$1", [slug])
+      await client.query("COMMIT")
+    } catch (error) {
+      await client.query("ROLLBACK")
+      throw error
+    } finally {
+      client.release()
+    }
+  } catch {
+    return { error: "Could not delete this article. Please try again." }
+  }
+
+  revalidatePath("/admin")
+  revalidatePath("/news")
+  revalidatePath("/news/[slug]", "page")
+  revalidatePath("/sitemap.xml")
+  return { error: "" }
+}
+
 export async function duplicateArticle(form: FormData) {
   await requireAdmin()
   const sourceSlug = String(form.get("slug") || "").trim()
