@@ -32,6 +32,47 @@ export type SeoReport = {
   readability: { avgSentenceWords: number; sentences: number; words: number }
 }
 
+function keywordWords(value: string) {
+  return stripMarkdown(value).normalize("NFKC").toLowerCase().match(/[\p{L}\p{N}]+/gu) || []
+}
+
+// Match whole words in order, allowing short connecting words in natural copy.
+function keywordOccurrences(value: string, keyword: string[]) {
+  if (!keyword.length) return 0
+  const words = keywordWords(value)
+  const connectors = new Set(["in", "of", "the", "a", "an", "for", "to", "and", "on", "at"])
+  let count = 0
+  for (let start = 0; start < words.length; start++) {
+    if (words[start] !== keyword[0]) continue
+    let cursor = start + 1
+    let matched = 1
+    while (matched < keyword.length) {
+      let skipped = 0
+      while (words[cursor] !== keyword[matched] && connectors.has(words[cursor]) && skipped < 2) {
+        cursor++
+        skipped++
+      }
+      if (words[cursor] !== keyword[matched]) break
+      cursor++
+      matched++
+    }
+    if (matched === keyword.length) {
+      count++
+      start = cursor - 1
+    }
+  }
+  return count
+}
+
+function openingParagraph(content: string) {
+  return content
+    .replace(/\r\n?/g, "\n")
+    .replace(/```[\s\S]*?```|~~~[\s\S]*?~~~/g, "")
+    .split(/\n\s*\n/)
+    .map(block => block.replace(/^\s*#{1,6}\s+.*$/gm, "").trim())
+    .find(block => stripMarkdown(block) && !/^(?:!\[|---+$|\*\*\*+$|:::)/.test(block)) || ""
+}
+
 export function evaluateBlogSeo(input: SeoInput): SeoReport {
   const title = (input.seoTitle || input.title || "").trim()
   const description = stripMarkdown(input.seoDescription || input.excerpt || "")
@@ -39,8 +80,8 @@ export function evaluateBlogSeo(input: SeoInput): SeoReport {
   const words = wordCount(input.content || "")
   const sentences = plainBody.split(/[.!?]+/).map(s => s.trim()).filter(Boolean)
   const avgSentenceWords = sentences.length ? Math.round(words / sentences.length) : 0
-  const keyword = (input.primaryKeyword || "").trim().toLowerCase()
-  const firstParagraph = stripMarkdown((input.content || "").split(/\n\s*\n/)[0] || "").toLowerCase()
+  const keyword = keywordWords(input.primaryKeyword || "")
+  const firstParagraph = openingParagraph(input.content || "")
   const headingLines = (input.content || "").match(/^#{2,6}\s+.+$/gm) || []
   const internalLinks = (input.content || "").match(/\]\((\/(?!\/)|https:\/\/alfa-gulf\.com)/gi) || []
 
@@ -77,11 +118,11 @@ export function evaluateBlogSeo(input: SeoInput): SeoReport {
   })
 
   // Keyword checks (advisory)
-  if (keyword) {
-    const inTitle = `${input.seoTitle || ""} ${input.title || ""}`.toLowerCase().includes(keyword)
-    const inSlug = (input.slug || "").toLowerCase().includes(keyword.replace(/\s+/g, "-"))
-    const inIntro = firstParagraph.includes(keyword) || (input.excerpt || "").toLowerCase().includes(keyword)
-    const bodyMatches = plainBody.toLowerCase().split(keyword).length - 1
+  if (keyword.length) {
+    const inTitle = keywordOccurrences(input.seoTitle || "", keyword) > 0 || keywordOccurrences(input.title || "", keyword) > 0
+    const inSlug = keywordOccurrences(input.slug || "", keyword) > 0
+    const inIntro = keywordOccurrences(firstParagraph, keyword) > 0 || keywordOccurrences(input.excerpt || "", keyword) > 0
+    const bodyMatches = keywordOccurrences(plainBody, keyword)
     checks.push({
       id: "keyword-title",
       label: "Primary keyword in title",

@@ -498,6 +498,13 @@ export function ArticleEditor({
         <input type="hidden" name="original" value={post?.slug || ""} />
         <input type="hidden" name="intent" ref={intentRef} defaultValue={submitIntent} />
         <input type="hidden" name="content" value={content} />
+        {/* Preserve existing metadata when saving through the simplified editor. */}
+        <input type="hidden" name="ogTitle" value={ogTitle} />
+        <input type="hidden" name="ogDescription" value={ogDescription} />
+        <input type="hidden" name="ogImage" value={ogImage} />
+        <input type="hidden" name="twitterTitle" value={twitterTitle} />
+        <input type="hidden" name="twitterDescription" value={twitterDescription} />
+        <input type="hidden" name="imageCaption" value={imageCaption} />
         <input type="hidden" name="tags" value={allTags.join(",")} />
         <input type="hidden" name="secondaryKeywords" value={allSecKw.join(",")} />
         <input type="hidden" name="publishedAt" value={date ? `${date}:00Z` : ""} />
@@ -916,17 +923,6 @@ export function ArticleEditor({
 
                 <div className="space-y-4">
                   <details className="rounded-xl border border-slate-200 p-3">
-                    <summary className="cursor-pointer text-xs font-semibold text-slate-700">Open Graph &amp; X card overrides</summary>
-                    <div className="mt-3 space-y-3">
-                      <label className="block text-[11px] font-medium text-slate-600">OG title<input name="ogTitle" maxLength={120} value={ogTitle} onChange={e => setOgTitle(e.target.value)} className={input} placeholder="Defaults to SEO title" /></label>
-                      <label className="block text-[11px] font-medium text-slate-600">OG description<textarea name="ogDescription" maxLength={300} rows={2} value={ogDescription} onChange={e => setOgDescription(e.target.value)} className={input} placeholder="Defaults to meta description" /></label>
-                      <label className="block text-[11px] font-medium text-slate-600">OG image URL<input name="ogImage" maxLength={2000} value={ogImage} onChange={e => setOgImage(e.target.value)} className={input} placeholder="Defaults to cover image" /></label>
-                      <label className="block text-[11px] font-medium text-slate-600">X / Twitter title<input name="twitterTitle" maxLength={120} value={twitterTitle} onChange={e => setTwitterTitle(e.target.value)} className={input} placeholder="Defaults to OG/SEO title" /></label>
-                      <label className="block text-[11px] font-medium text-slate-600">X / Twitter description<textarea name="twitterDescription" maxLength={300} rows={2} value={twitterDescription} onChange={e => setTwitterDescription(e.target.value)} className={input} placeholder="Defaults to OG/meta description" /></label>
-                    </div>
-                  </details>
-
-                  <details className="rounded-xl border border-slate-200 p-3">
                     <summary className="cursor-pointer text-xs font-semibold text-slate-700">Advisory SEO checks ({seoReport.checks.filter(c => c.passed).length}/{seoReport.checks.length})</summary>
                     <ul className="mt-3 space-y-2 text-xs">
                       {seoReport.checks.map(check => (
@@ -1039,10 +1035,6 @@ export function ArticleEditor({
                     <input name="alt" required maxLength={2000} value={alt} onChange={e => setAlt(e.target.value)} className={input} placeholder="Describe the cover for screen readers" />
                   </label>
                 )}
-                <label className="block text-xs font-medium text-slate-700">
-                  Image caption (optional)
-                  <input name="imageCaption" maxLength={500} value={imageCaption} onChange={e => setImageCaption(e.target.value)} className={input} placeholder="Displayed below the cover image" />
-                </label>
               </div>
             </section>
 

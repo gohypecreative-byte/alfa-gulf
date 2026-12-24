@@ -4,7 +4,6 @@ import { getAdminPosts } from "@/lib/blog"
 import { articleContent } from "@/lib/blog-content"
 import { evaluateBlogSeo } from "@/lib/blog-seo"
 import { logout } from "../actions"
-import { AdminAnalyticsPanel } from "@/components/blog/admin-analytics"
 import { AdminDashboard, type DashboardArticle } from "@/components/blog/admin-dashboard"
 
 const SAVED_MESSAGES: Record<string, string> = {
@@ -98,7 +97,6 @@ export default async function Dashboard({
         </p>
       )}
       <div className="space-y-6">
-        <AdminAnalyticsPanel report={analytics} />
         <AdminDashboard articles={articles} />
       </div>
     </>
