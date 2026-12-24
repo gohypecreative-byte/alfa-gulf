@@ -4,6 +4,7 @@ import Link from "next/link"
 import { notFound, permanentRedirect } from "next/navigation"
 import { ArrowLeft, ArrowUpRight, CalendarDays, ChevronRight, Clock3 } from "lucide-react"
 import { getPost, getPosts, getRedirect } from "@/lib/blog"
+import { getNewsSocialImage } from "@/lib/blog-social"
 import { MarkdownContent } from "@/components/blog/markdown-content"
 import { ShareButtons } from "@/components/blog/share-buttons"
 import { SERVICE_LINK_OPTIONS } from "@/lib/blog-links"
@@ -27,7 +28,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const canonical = post.canonicalUrl || `${SITE_URL}/news/${post.slug}`
   const ogTitle = post.ogTitle || title
   const ogDescription = post.ogDescription || description
-  const ogImageUrl = new URL(post.ogImage || post.image, SITE_URL).href
+  const rawOgImage = (post.ogImage || post.image || "").trim()
+  const useBannerFallback = !rawOgImage || rawOgImage.includes("alfa-gulf-logo-transparent.png")
+  const fallbackBanner = getNewsSocialImage(post.category)
+  const ogImageUrl = useBannerFallback ? fallbackBanner.url : new URL(rawOgImage, SITE_URL).href
+  const ogImageAlt = useBannerFallback
+    ? fallbackBanner.alt
+    : post.imageDecorative
+      ? ""
+      : post.alt
+  const ogImageMeta = useBannerFallback
+    ? fallbackBanner
+    : { url: ogImageUrl, alt: ogImageAlt }
   const twitterTitle = post.twitterTitle || ogTitle
   const twitterDescription = post.twitterDescription || ogDescription
 
@@ -44,13 +56,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: canonical,
       publishedTime: post.publishedAt ? new Date(post.publishedAt).toISOString() : undefined,
       modifiedTime: post.updatedAt ? new Date(post.updatedAt).toISOString() : undefined,
-      images: [{ url: ogImageUrl, alt: post.imageDecorative ? "" : post.alt }],
+      images: [ogImageMeta],
     },
     twitter: {
       card: "summary_large_image",
       title: twitterTitle,
       description: twitterDescription,
-      images: [ogImageUrl],
+      images: [ogImageMeta],
     },
   }
 }
@@ -60,7 +72,9 @@ export default async function ArticlePage({ params }: Props) {
   const post = await getPost(slug)
   if (!post) {
     const redirectTo = await getRedirect(slug)
-    if (redirectTo) permanentRedirect(`/news/${encodeURIComponent(redirectTo)}`)
+    if (redirectTo && redirectTo !== slug && (await getPost(redirectTo))) {
+      permanentRedirect(`/news/${encodeURIComponent(redirectTo)}`)
+    }
     notFound()
   }
 

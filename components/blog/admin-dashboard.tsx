@@ -2,7 +2,7 @@
 
 import { useActionState, useMemo, useState } from "react"
 import Link from "next/link"
-import { Copy, ExternalLink, Search, Sparkles, Tag, Trash2, BarChart3 } from "lucide-react"
+import { Copy, ExternalLink, Search, Sparkles, Tag, Trash2 } from "lucide-react"
 import { deleteArticle, duplicateArticle, removeTag, renameCategory } from "@/app/admin/actions"
 
 function DeleteArticleButton({ slug, title }: { slug: string; title: string }) {
@@ -43,14 +43,14 @@ export type DashboardArticle = {
   updatedAt: string
   seoScore: number
   weakChecks: number
+  views: number | null
+  clicks: number | null
 }
 
 export function AdminDashboard({
   articles,
-  gaConfigured,
 }: {
   articles: DashboardArticle[]
-  gaConfigured: boolean
 }) {
   const [status, setStatus] = useState<"all" | "published" | "scheduled" | "draft" | "noindex">("all")
   const [category, setCategory] = useState<string>("all")
@@ -102,26 +102,6 @@ export function AdminDashboard({
 
   return (
     <div className="space-y-6">
-      {/* Analytics status card (never fabricates zero data) */}
-      <section className="rounded-xl border border-slate-200 bg-white p-5">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="flex items-start gap-3">
-            <BarChart3 className="mt-0.5 size-5 shrink-0 text-brand" />
-            <div>
-              <h2 className="text-sm font-semibold text-slate-900">Analytics &amp; Search Console</h2>
-              <p className="mt-1 text-xs text-slate-600">
-                {gaConfigured
-                  ? "GA4 event tracking is enabled for article views and enquiry clicks. Search Console API data is not yet connected (shown as unavailable, not zero)."
-                  : "GA4 and Google Search Console are not yet connected. Views, clicks, impressions, CTR and average position are unavailable (not zero) until credentials are configured."}
-              </p>
-            </div>
-          </div>
-          <span className="rounded-full bg-slate-100 px-3 py-1 text-[11px] font-medium text-slate-600">
-            Data unavailable
-          </span>
-        </div>
-      </section>
-
       {/* Filters */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div role="group" aria-label="Filter by status" className="flex flex-wrap gap-2">
@@ -182,7 +162,9 @@ export function AdminDashboard({
                 </div>
                 <h2 className="mt-2 truncate text-base font-medium text-slate-900">{post.title}</h2>
                 <p className="mt-1 text-xs text-slate-500">
-                  /news/{post.slug} · Updated {new Date(post.updatedAt).toLocaleDateString("en-GB", { timeZone: "UTC" })} · Views/Clicks: unavailable
+                  /news/{post.slug} · Updated {new Date(post.updatedAt).toLocaleDateString("en-GB", { timeZone: "UTC" })} · Views:{" "}
+                  {post.views === null ? "unavailable" : post.views} · Clicks:{" "}
+                  {post.clicks === null ? "unavailable" : post.clicks}
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-3 text-xs font-medium">

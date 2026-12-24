@@ -36,10 +36,10 @@ export function BlogArticles({
         <h2 id="articles-heading" className="text-2xl font-medium tracking-tight sm:text-3xl">
           {activeCategory ? activeCategory : query ? `Results for “${query}”` : hasFeaturedAbove ? "More from the journal" : "Explore the journal"}
         </h2>
-        <div className="flex flex-wrap items-center gap-3">
-          <form action="/news" method="get" className="relative" role="search" aria-label="Search journal articles">
+        <div className="flex w-full min-w-0 flex-wrap items-center gap-3 sm:w-auto">
+          <form action="/news" method="get" className="relative w-full min-w-0 sm:w-64" role="search" aria-label="Search journal articles">
             {activeCategory && <input type="hidden" name="category" value={activeCategory} />}
-            <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-2.5 size-4 text-slate-400" />
+            <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-2.5 size-4 text-slate-500" />
             <label htmlFor="journal-search-input" className="sr-only">Search articles</label>
             <input
               id="journal-search-input"
@@ -47,7 +47,7 @@ export function BlogArticles({
               type="search"
               defaultValue={query}
               placeholder="Search articles..."
-              className="w-52 rounded-md border border-slate-200 bg-white py-2 pl-9 pr-8 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/10 sm:w-64"
+              className="w-full rounded-md border border-slate-200 bg-white py-2 pl-9 pr-8 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/10"
             />
             {query && (
               <Link
@@ -88,23 +88,25 @@ export function BlogArticles({
       )}
 
       {posts.length === 0 ? (
-        <div className="rounded-md border border-slate-200 bg-slate-50 p-10 text-center">
-          <p className="text-base font-medium text-slate-900">
-            {query || activeCategory ? "No articles match your filter" : "New articles are on the way"}
-          </p>
-          <p className="mt-2 text-sm text-slate-600">
-            {query || activeCategory
-              ? "Try a different keyword or browse all published stories."
-              : "Check back soon for construction insights, IT guides, and project stories."}
-          </p>
-          {(query || activeCategory) && (
-            <Link href="/news" className="mt-5 inline-flex rounded-md bg-brand px-4 py-2.5 text-sm font-medium text-white">
-              View all articles
-            </Link>
-          )}
-        </div>
+        hasFeaturedAbove ? null : (
+          <div className="rounded-md border border-slate-200 bg-slate-50 p-10 text-center">
+            <p className="text-base font-medium text-slate-900">
+              {query || activeCategory ? "No articles match your filter" : "New articles are on the way"}
+            </p>
+            <p className="mt-2 text-sm text-slate-600">
+              {query || activeCategory
+                ? "Try a different keyword or browse all published stories."
+                : "Check back soon for construction insights, IT guides, and project stories."}
+            </p>
+            {(query || activeCategory) && (
+              <Link href="/news" className="mt-5 inline-flex rounded-md bg-brand px-4 py-2.5 text-sm font-medium text-white">
+                View all articles
+              </Link>
+            )}
+          </div>
+        )
       ) : (
-        <div className="grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {posts.map(post => {
             const minutes = readMinutes(articleContent({ content: post.content, sections: post.sections || [] }))
             const publishedDate = post.publishedAt ? new Date(post.publishedAt) : null
@@ -112,18 +114,18 @@ export function BlogArticles({
               <Link
                 href={"/news/" + post.slug}
                 key={post.slug}
-                className="group rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+                className="group min-w-0 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
               >
-                <div className="relative aspect-[3/2] overflow-hidden rounded-md bg-slate-100">
+                <div className="relative aspect-[3/2] w-full min-w-0 overflow-hidden rounded-md bg-slate-100">
                   <Image
                     src={post.image}
                     alt={post.imageDecorative ? "" : post.alt}
                     fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1024px) 50vw, 33vw"
                     className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
                   />
                 </div>
-                <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
+                <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600">
                   <span className="font-medium text-brand">{post.category}</span>
                   {publishedDate && (
                     <span className="inline-flex items-center gap-1">

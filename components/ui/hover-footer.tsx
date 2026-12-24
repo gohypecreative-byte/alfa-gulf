@@ -1,11 +1,10 @@
 "use client";
-import React, { useRef, useEffect, useState } from "react";
-import { motion } from "motion/react";
+
+import React, { useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 export const TextHoverEffect = ({
   text,
-  duration,
   className,
 }: {
   text: string;
@@ -14,23 +13,19 @@ export const TextHoverEffect = ({
   className?: string;
 }) => {
   const svgRef = useRef<SVGSVGElement>(null);
-  const [cursor, setCursor] = useState({ x: 0, y: 0 });
   const [hovered, setHovered] = useState(false);
   const [maskPosition, setMaskPosition] = useState({ cx: "50%", cy: "50%" });
 
-  useEffect(() => {
-    if (svgRef.current && cursor.x !== null && cursor.y !== null) {
-      const svgRect = svgRef.current.getBoundingClientRect();
-      const cxPercentage = ((cursor.x - svgRect.left) / svgRect.width) * 100;
-      const cyPercentage = ((cursor.y - svgRect.top) / svgRect.height) * 100;
-      setMaskPosition({
-        cx: `${cxPercentage}%`,
-        cy: `${cyPercentage}%`,
-      });
-    }
-  }, [cursor]);
+  const handleMouseMove = (e: React.MouseEvent<SVGSVGElement>) => {
+    const svgRect = svgRef.current?.getBoundingClientRect();
+    if (!svgRect || !svgRect.width || !svgRect.height) return;
+    setMaskPosition({
+      cx: `${((e.clientX - svgRect.left) / svgRect.width) * 100}%`,
+      cy: `${((e.clientY - svgRect.top) / svgRect.height) * 100}%`,
+    });
+  };
 
-  // Adjust viewBox for longer text like "ALFA GULF" while keeping exact scale for "Nurui"
+  // Adjust viewBox for longer text like "ALFA GULF" while keeping exact scale for shorter text
   const viewBox = text.length > 5 ? "0 10 520 80" : "0 10 300 80";
 
   return (
@@ -42,8 +37,9 @@ export const TextHoverEffect = ({
       xmlns="http://www.w3.org/2000/svg"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      onMouseMove={(e) => setCursor({ x: e.clientX, y: e.clientY })}
+      onMouseMove={handleMouseMove}
       className={cn("select-none uppercase cursor-pointer", className)}
+      aria-hidden="true"
     >
       <defs>
         <linearGradient
@@ -64,17 +60,16 @@ export const TextHoverEffect = ({
           )}
         </linearGradient>
 
-        <motion.radialGradient
+        <radialGradient
           id="revealMask"
           gradientUnits="userSpaceOnUse"
           r="20%"
-          initial={{ cx: "50%", cy: "50%" }}
-          animate={maskPosition}
-          transition={{ duration: duration ?? 0, ease: "easeOut" }}
+          cx={maskPosition.cx}
+          cy={maskPosition.cy}
         >
           <stop offset="0%" stopColor="white" />
           <stop offset="100%" stopColor="black" />
-        </motion.radialGradient>
+        </radialGradient>
         <mask id="textMask">
           <rect
             x="0"
@@ -95,25 +90,16 @@ export const TextHoverEffect = ({
       >
         {text}
       </text>
-      <motion.text
+      <text
         x="50%"
         y="50"
         textAnchor="middle"
         dominantBaseline="middle"
         strokeWidth="0.6"
         className="fill-transparent stroke-brand-hover font-[helvetica,Arial,sans-serif] text-7xl font-bold"
-        initial={{ strokeDashoffset: 1000, strokeDasharray: 1000 }}
-        animate={{
-          strokeDashoffset: 0,
-          strokeDasharray: 1000,
-        }}
-        transition={{
-          duration: 4,
-          ease: "easeInOut",
-        }}
       >
         {text}
-      </motion.text>
+      </text>
       <text
         x="50%"
         y="50"

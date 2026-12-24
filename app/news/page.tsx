@@ -1,9 +1,11 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
+import { notFound, permanentRedirect } from "next/navigation"
 import { ArrowUpRight, CalendarDays, Clock3 } from "lucide-react"
 import { getPosts } from "@/lib/blog"
 import { articleContent, readMinutes } from "@/lib/blog-content"
+import { getNewsSocialImage } from "@/lib/blog-social"
 import { BlogArticles } from "@/components/blog/blog-articles"
 
 const SITE_URL = "https://alfa-gulf.com"
@@ -12,63 +14,163 @@ const JOURNAL_DESCRIPTION =
   "Explore practical guides from Alfa Gulf on construction, IT infrastructure and materials for businesses planning projects across Saudi Arabia."
 const PER_PAGE = 9
 
-type SearchProps = { searchParams: Promise<{ category?: string; q?: string; page?: string }> }
+type RawParam = string | string[] | undefined
+type SearchProps = {
+  searchParams: Promise<{ category?: RawParam; q?: RawParam; page?: RawParam }>
+}
 
-function canonicalFor(category: string, page: number) {
+function parseParam(raw: RawParam): { value: string; duplicateSame: boolean; conflict: boolean; present: boolean } {
+  if (raw === undefined) return { value: "", duplicateSame: false, conflict: false, present: false }
+  if (Array.isArray(raw)) {
+    const cleaned = raw.map((v) => v.trim())
+    const unique = [...new Set(cleaned)]
+    if (unique.length === 1) return { value: unique[0], duplicateSame: true, conflict: false, present: true }
+    return { value: "", duplicateSame: false, conflict: true, present: true }
+  }
+  return { value: raw.trim(), duplicateSame: false, conflict: false, present: true }
+}
+
+function canonicalPath(category: string, q: string, page: number) {
   const params = new URLSearchParams()
   if (category) params.set("category", category)
+  if (q) params.set("q", q)
   if (page > 1) params.set("page", String(page))
   const qs = params.toString()
-  return qs ? `${SITE_URL}/news?${qs}` : `${SITE_URL}/news`
+  return qs ? `/news?${qs}` : "/news"
+}
+
+function canonicalUrl(category: string, page: number) {
+  return `${SITE_URL}${canonicalPath(category, "", page)}`
 }
 
 export async function generateMetadata({ searchParams }: SearchProps): Promise<Metadata> {
   const sp = await searchParams
-  const category = (sp.category || "").trim()
-  const q = (sp.q || "").trim()
-  const page = Math.max(1, Number.parseInt(sp.page || "1", 10) || 1)
-  const isSearch = Boolean(q)
-  const canonical = canonicalFor(isSearch ? "" : category, isSearch ? 1 : page)
-  const title = category
-    ? `${category} Insights${page > 1 ? ` – Page ${page}` : ""} | Alfa Gulf`
+  const catParam = parseParam(sp.category)
+  const qParam = parseParam(sp.q)
+  const pageParam = parseParam(sp.page)
+
+  if (catParam.conflict || qParam.conflict || pageParam.conflict) {
+    return { title: "Page not found | Alfa Gulf", robots: { index: false, follow: false } }
+  }
+
+  const allPosts = await getPosts()
+  const categories = [...new Set(allPosts.map((post) => post.category.trim()).filter(Boolean))]
+  const matchedCategory = catParam.value
+    ? categories.find((c) => c.toLowerCase() === catParam.value.toLowerCase())
+    : ""
+
+  if (catParam.value && !matchedCategory) {
+    return { title: "Category not found | Alfa Gulf", robots: { index: false, follow: false } }
+  }
+
+  const rawPage = pageParam.present ? pageParam.value : "1"
+  if (!/^[1-9]\d*$/.test(rawPage)) {
+    return { title: "Page not found | Alfa Gulf", robots: { index: false, follow: false } }
+  }
+  const page = Number.parseInt(rawPage, 10)
+  const isSearch = Boolean(qParam.value)
+
+  const filtered = allPosts.filter((post) => {
+    if (matchedCategory && post.category.toLowerCase() !== matchedCategory.toLowerCase()) return false
+    if (qParam.value) {
+      const hay = `${post.title} ${post.excerpt} ${post.category} ${(post.tags || []).join(" ")}`.toLowerCase()
+      if (!hay.includes(qParam.value.toLowerCase())) return false
+    }
+    return true
+  })
+
+  const reserveFeatured = !matchedCategory && !isSearch && filtered.length > 0
+  const gridPoolLength = reserveFeatured ? filtered.length - 1 : filtered.length
+  const totalPages = Math.max(1, Math.ceil(gridPoolLength / PER_PAGE))
+  if (page > totalPages) {
+    return { title: "Page not found | Alfa Gulf", robots: { index: false, follow: false } }
+  }
+
+  const hasIndexableInView = matchedCategory
+    ? allPosts.some((p) => p.category.toLowerCase() === matchedCategory.toLowerCase() && !p.noindex)
+    : true
+
+  const shouldIndex = !isSearch && hasIndexableInView
+  const canonical = canonicalUrl(isSearch ? "" : matchedCategory || "", isSearch ? 1 : page)
+  const socialImage = getNewsSocialImage(isSearch ? undefined : matchedCategory || undefined)
+  const title = matchedCategory
+    ? `${matchedCategory} Insights${page > 1 ? ` – Page ${page}` : ""} | Alfa Gulf`
     : page > 1
       ? `Construction & IT Insights – Page ${page} | Alfa Gulf`
       : JOURNAL_TITLE
-  const description = category
-    ? `Explore ${category.toLowerCase()} guides and project insights from Alfa Gulf across Saudi Arabia.`
+  const description = matchedCategory
+    ? `Explore ${matchedCategory.toLowerCase()} guides and project insights from Alfa Gulf across Saudi Arabia.`
     : JOURNAL_DESCRIPTION
 
   return {
     title,
     description,
     alternates: { canonical },
-    robots: isSearch ? { index: false, follow: true } : { index: true, follow: true },
+    robots: shouldIndex ? { index: true, follow: true } : { index: false, follow: true },
     openGraph: {
       type: "website",
       title,
       description,
       url: canonical,
-      images: [{ url: `${SITE_URL}/alfa-gulf-logo-transparent.png`, alt: "Alfa Gulf journal" }],
+      images: [socialImage],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [`${SITE_URL}/alfa-gulf-logo-transparent.png`],
+      images: [
+        {
+          url: socialImage.url,
+          width: socialImage.width,
+          height: socialImage.height,
+          alt: socialImage.alt,
+        },
+      ],
     },
   }
 }
 
 export default async function BlogPage({ searchParams }: SearchProps) {
   const sp = await searchParams
-  const activeCategory = (sp.category || "").trim()
-  const query = (sp.q || "").trim()
-  const requestedPage = Math.max(1, Number.parseInt(sp.page || "1", 10) || 1)
+  const catParam = parseParam(sp.category)
+  const qParam = parseParam(sp.q)
+  const pageParam = parseParam(sp.page)
+
+  // Conflicting duplicate parameters return 404.
+  if (catParam.conflict || qParam.conflict || pageParam.conflict) {
+    notFound()
+  }
+
+  // Validate page parameter strictly (positive integer without leading zeros).
+  if (pageParam.present && !/^[1-9]\d*$/.test(pageParam.value)) {
+    notFound()
+  }
+  const page = pageParam.present ? Number.parseInt(pageParam.value, 10) : 1
 
   const allPosts = await getPosts()
-  const categories = [...new Set(allPosts.map(post => post.category))]
+  const categories = [...new Set(allPosts.map((post) => post.category.trim()).filter(Boolean))]
 
-  const filtered = allPosts.filter(post => {
+  // Validate category existence and enforce exact canonical casing.
+  let activeCategory = ""
+  let needsRedirect = catParam.duplicateSame || qParam.duplicateSame || pageParam.duplicateSame
+  if (catParam.present && catParam.value === "") {
+    needsRedirect = true
+  } else if (catParam.value) {
+    const matched = categories.find((c) => c.toLowerCase() === catParam.value.toLowerCase())
+    if (!matched) notFound()
+    activeCategory = matched
+    if (matched !== catParam.value) needsRedirect = true
+  }
+
+  const query = qParam.value
+  if (qParam.present && query === "") needsRedirect = true
+  if (pageParam.present && page === 1) needsRedirect = true
+
+  if (needsRedirect) {
+    permanentRedirect(canonicalPath(activeCategory, query, page))
+  }
+
+  const filtered = allPosts.filter((post) => {
     if (activeCategory && post.category.toLowerCase() !== activeCategory.toLowerCase()) return false
     if (query) {
       const hay = `${post.title} ${post.excerpt} ${post.category} ${(post.tags || []).join(" ")}`.toLowerCase()
@@ -77,20 +179,24 @@ export default async function BlogPage({ searchParams }: SearchProps) {
     return true
   })
 
-  const showFeatured = !activeCategory && !query && requestedPage === 1 && filtered.length > 0
-  const featured = showFeatured ? filtered[0] : undefined
-  // Exclude the featured story from the grid when shown above it (Section 07)
-  const gridPool = featured ? filtered.slice(1) : filtered
+  // Always reserve the latest post as the page-1 featured story on the unfiltered listing
+  // so page 2+ never repeats or skips cards.
+  const reserveFeatured = !activeCategory && !query && filtered.length > 0
+  const featured = reserveFeatured && page === 1 ? filtered[0] : undefined
+  const gridPool = reserveFeatured ? filtered.slice(1) : filtered
   const totalPages = Math.max(1, Math.ceil(gridPool.length / PER_PAGE))
-  const page = Math.min(requestedPage, totalPages)
+  if (page > totalPages) {
+    notFound()
+  }
   const pagePosts = gridPool.slice((page - 1) * PER_PAGE, page * PER_PAGE)
 
   const visibleOnPage = featured ? [featured, ...pagePosts] : pagePosts
+  const pageCanonical = canonicalUrl(activeCategory, page)
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "@id": `${canonicalFor(activeCategory, page)}#collection`,
-    url: canonicalFor(activeCategory, page),
+    "@id": `${pageCanonical}#collection`,
+    url: pageCanonical,
     name: activeCategory ? `${activeCategory} | Alfa Gulf Journal` : JOURNAL_TITLE,
     description: JOURNAL_DESCRIPTION,
     isPartOf: { "@id": `${SITE_URL}/#organization` },
@@ -126,23 +232,26 @@ export default async function BlogPage({ searchParams }: SearchProps) {
         <div className="site-container">
           <Link
             href={"/news/" + featured.slug}
-            className="group grid overflow-hidden rounded-md bg-brand-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand lg:grid-cols-[1.3fr_1fr]"
+            className="group grid grid-cols-[minmax(0,1fr)] overflow-hidden rounded-md bg-brand-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]"
           >
-            <div className="relative min-h-64 aspect-[3/2] lg:aspect-auto">
+            <div className="relative aspect-[3/2] w-full min-w-0 overflow-hidden lg:aspect-auto lg:min-h-80">
               <Image
                 src={featured.image}
                 alt={featured.imageDecorative ? "" : featured.alt}
                 fill
                 preload
-                sizes="(max-width: 1024px) 100vw, 60vw"
+                fetchPriority="high"
+                sizes="(max-width: 1024px) calc(100vw - 48px), 60vw"
                 className="object-cover"
               />
             </div>
-            <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-12">
+            <div className="flex min-w-0 flex-col justify-center p-6 sm:p-10 lg:p-12">
               <p className="text-sm font-medium text-brand">Featured article / {featured.category}</p>
-              <h2 className="mt-5 text-2xl font-medium leading-tight tracking-tight group-hover:text-brand sm:text-3xl">{featured.title}</h2>
-              <p className="mt-5 text-sm leading-7 text-slate-600">{featured.excerpt}</p>
-              <div className="mt-5 flex flex-wrap items-center gap-3 text-xs text-slate-500">
+              <h2 className="mt-5 break-words text-2xl font-medium leading-tight tracking-tight group-hover:text-brand sm:text-3xl">
+                {featured.title}
+              </h2>
+              <p className="mt-5 break-words text-sm leading-7 text-slate-700">{featured.excerpt}</p>
+              <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-slate-700">
                 {featured.publishedAt && (
                   <span className="inline-flex items-center gap-1">
                     <CalendarDays aria-hidden="true" className="size-3.5" />
