@@ -343,25 +343,46 @@ export function Navbar() {
         }`}
       >
         <div className="site-container ">
-          <div className="flex items-center justify-between h-20 md:h-[84px]">
+          <div className="flex items-center justify-between h-[88px] md:h-[96px]">
             {/* Left: ALFA Logo */}
             <div className="flex-shrink-0">
               <Link
                 href="/"
-                className="flex items-center group py-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded"
-                aria-label="Alfa Gulf Home"
+                className="flex flex-col items-center justify-center group py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded"
+                aria-label="Alfa Gulf — Construction, IT & Trading Home"
               >
-                <div className="relative h-16 sm:h-[68px] w-auto aspect-[585/513]">
+                <div className="relative h-[60px] sm:h-[68px] md:h-[74px] w-auto aspect-[718/706]">
                   <Image
-                    src="/alfa-gulf-logo-transparent.png"
-                    alt="Alfa Gulf Technologies & Construction Company"
+                    src="/alfa-gulf-navbar-mark-light.png"
+                    alt="Alfa Gulf"
                     fill
-                    sizes="(max-width: 640px) 73px, 78px"
-                    className="object-contain"
-
+                    sizes="(max-width: 640px) 62px, (max-width: 768px) 70px, 76px"
+                    className={`object-contain transition-opacity duration-300 drop-shadow-[0_1px_4px_rgba(0,0,0,0.65)] ${
+                      isTransparent ? "opacity-100" : "opacity-0"
+                    }`}
+                    priority
+                  />
+                  <Image
+                    src="/alfa-gulf-navbar-mark-dark.png"
+                    alt=""
+                    aria-hidden="true"
+                    fill
+                    sizes="(max-width: 640px) 62px, (max-width: 768px) 70px, 76px"
+                    className={`object-contain transition-opacity duration-300 ${
+                      isTransparent ? "opacity-0" : "opacity-100"
+                    }`}
                     priority
                   />
                 </div>
+                <span
+                  className={`mt-0.5 text-[8.5px] sm:text-[9px] md:text-[9.5px] font-extrabold tracking-[0.09em] uppercase leading-none whitespace-nowrap transition-colors duration-300 ${
+                    isTransparent
+                      ? "text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]"
+                      : "text-[#102975]"
+                  }`}
+                >
+                  CONSTRUCTION • IT • TRADING
+                </span>
               </Link>
             </div>
 
